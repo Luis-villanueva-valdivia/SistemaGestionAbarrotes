@@ -66,7 +66,7 @@ public class MainView {
     private void menuReportes() {
         reporteView.mostrarMenu(scanner, reporteController);
     }
-
+    // [GRA-02] Separar dominio de la presentacion
     private void menuClientes() {
         System.out.println("\n--- Clientes ---");
         System.out.println("1) Buscar cliente por ID");
