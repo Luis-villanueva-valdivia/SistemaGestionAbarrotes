@@ -10,7 +10,7 @@ import com.tienda.inventario.MovimientoDAO;
 import com.tienda.inventario.MovimientoInventarioModel;
 import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
-import com.tienda.promocion.PromocionDAO;
+import com.tienda.promocion.PromocionController;
 import com.tienda.promocion.PromocionModel;
 import com.tienda.promocion.PromocionView;
 import com.tienda.reporte.ReporteController;
@@ -30,7 +30,7 @@ public class MainView {
     private final VentaView ventaView = new VentaView();
     private final VentaDAO ventaDAO = new VentaDAO();
     private final VentaController ventaController = new VentaController(ventaDAO);
-    private final PromocionDAO promocionDAO = new PromocionDAO();
+    private final PromocionController promocionController = new PromocionController();
     private final PromocionView promocionView = new PromocionView();
     private final ReporteController reporteController = new ReporteController();
     private final ReporteView reporteView = new ReporteView();
@@ -201,6 +201,7 @@ public class MainView {
         }
     }
 
+    // [GRA-02] Separar dominio de la presentación.
     private void menuPromociones() {
         System.out.println("\n--- Promociones ---");
         System.out.println("1) Listar promociones");
@@ -211,24 +212,24 @@ public class MainView {
         System.out.print("Opción: ");
         String opt = scanner.nextLine().trim();
         switch (opt) {
-            case "1" -> promocionView.mostrarPromociones(promocionDAO.listarTodos());
+            case "1" -> promocionView.mostrarPromociones(promocionController.listarPromociones());
             case "2" -> {
                 PromocionModel p = promocionView.pedirDatosPromocion(scanner);
                 if (p != null) {
-                    promocionDAO.agregar(p);
+                    promocionController.agregarPromocion(p);
                     System.out.println("Promoción agregada con ID: " + p.getId());
                 }
             }
             case "3" -> {
                 int id = promocionView.pedirIdPromocion(scanner);
                 if (id > 0) {
-                    PromocionModel existing = promocionDAO.buscarPorProducto(id);
+                    PromocionModel existing = promocionController.buscarPorProducto(id);
                     // buscarPorProducto no es ideal para buscar por id; simplificamos
                     System.out.println("Ingresa nuevos datos para la promoción:");
                     PromocionModel nuevo = promocionView.pedirDatosPromocion(scanner);
                     if (nuevo != null) {
                         nuevo.setId(id);
-                        promocionDAO.actualizar(nuevo);
+                        promocionController.actualizarPromocion(nuevo);
                         System.out.println("Promoción actualizada.");
                     }
                 }
@@ -236,7 +237,7 @@ public class MainView {
             case "4" -> {
                 int idDel = promocionView.pedirIdPromocion(scanner);
                 if (idDel > 0) {
-                    promocionDAO.eliminar(idDel);
+                    promocionController.eliminarPromocion(idDel);
                     System.out.println("Promoción eliminada (si existía).");
                 }
             }
