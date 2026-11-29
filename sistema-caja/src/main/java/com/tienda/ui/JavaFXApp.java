@@ -9,6 +9,7 @@ import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
 import com.tienda.promocion.PromocionDAO;
 import com.tienda.promocion.PromocionModel;
+import com.tienda.reporte.ReporteController;
 import com.tienda.venta.VentaController;
 import com.tienda.venta.VentaDAO;
 import com.tienda.venta.VentaModel;
@@ -45,7 +46,8 @@ public class JavaFXApp extends Application {
     private final ProductoDAO productoDAO = new ProductoDAO();
     private final ClienteDAO clienteDAO = new ClienteDAO();
     private final PromocionDAO promocionDAO = new PromocionDAO();
-    private final com.tienda.reporte.ReporteDAO reporteDAO = new com.tienda.reporte.ReporteDAO();
+    // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): reportes usa ReporteController, no ReporteDAO
+    private final ReporteController reporteController = new ReporteController();
     private final VentaController ventaController = new VentaController(new VentaDAO());
 
     @Override
@@ -56,7 +58,7 @@ public class JavaFXApp extends Application {
                 new Tab("Inventario", createInventarioPane()),
                 new Tab("Ventas", createVentasPane()),
                 new Tab("Promociones", createPromocionesPane()),
-                new Tab("Reportes", createReportesPane())
+                new Tab("Reportes", new ReportesPane(reporteController).crear())
         );
 
         tabPane.getTabs().forEach(tab -> tab.setClosable(false));
@@ -581,56 +583,6 @@ public class JavaFXApp extends Application {
         main.setFillWidth(true);
         VBox.setVgrow(table, Priority.ALWAYS);
         refresh.fire();
-
-        return new BorderPane(main);
-    }
-
-    private BorderPane createReportesPane() {
-        TableView<com.tienda.reporte.ReporteModel> table = new TableView<>();
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        table.getColumns().addAll(
-            createColumn("Período", "periodo", 200),
-            createColumn("Cantidad Ventas", "cantidadVentas", 150),
-            createColumn("Total", "totalVentas", 150)
-        );
-
-        ComboBox<String> periodCombo = new ComboBox<>(FXCollections.observableArrayList("Diario", "Semanal", "Mensual", "Anual"));
-        periodCombo.setValue("Diario");
-
-        Button generate = new Button("Generar Reporte");
-        generate.setOnAction(event -> {
-            String periodo = periodCombo.getValue().toLowerCase();
-            List<com.tienda.reporte.ReporteModel> reporte = reporteDAO.reporteVentas(periodo);
-            table.getItems().setAll(reporte);
-        });
-
-        Button invBtn = new Button("Reporte Inventario");
-        invBtn.setOnAction(ev -> {
-            List<com.tienda.reporte.ReporteModel> inv = reporteDAO.reporteInventario();
-            table.getItems().setAll(inv);
-        });
-
-        Button prodById = new Button("Producto por ID");
-        prodById.setOnAction(ev -> {
-            TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID producto:");
-            idD.showAndWait().ifPresent(idStr -> { try { int id = Integer.parseInt(idStr.trim()); com.tienda.reporte.ReporteModel r = new com.tienda.reporte.ReporteDAO().productoVendidoPorId(id); if (r != null) table.getItems().setAll(r); else new Alert(AlertType.INFORMATION, "Sin resultados").show(); } catch (Exception ex) { new Alert(AlertType.ERROR, "ID inválido").show(); } });
-        });
-
-        Button byCat = new Button("Productos por categoría");
-        byCat.setOnAction(ev -> {
-            TextInputDialog catD = new TextInputDialog(); catD.setHeaderText("Categoría (parcial):");
-            catD.showAndWait().ifPresent(cat -> table.getItems().setAll(new com.tienda.reporte.ReporteDAO().productosVendidosPorCategoria(cat)));
-        });
-
-        HBox controls = new HBox(10, new Label("Período:"), periodCombo, generate, invBtn, prodById, byCat);
-        controls.setPadding(new Insets(0, 0, 10, 0));
-
-        VBox main = new VBox(10, controls, table);
-        main.setPadding(new Insets(18));
-        main.getStyleClass().add("card");
-        main.setFillWidth(true);
-        VBox.setVgrow(table, Priority.ALWAYS);
-        generate.fire();
 
         return new BorderPane(main);
     }
