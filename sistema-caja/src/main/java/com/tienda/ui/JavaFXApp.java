@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Optional;
 
 import com.tienda.cliente.ClienteDAO;
+import com.tienda.cliente.ClienteController;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
@@ -12,6 +13,7 @@ import com.tienda.promocion.PromocionModel;
 import com.tienda.venta.VentaController;
 import com.tienda.venta.VentaDAO;
 import com.tienda.venta.VentaModel;
+
 
 import javafx.application.Application;
 import javafx.collections.FXCollections;
@@ -44,6 +46,7 @@ public class JavaFXApp extends Application {
 
     private final ProductoDAO productoDAO = new ProductoDAO();
     private final ClienteDAO clienteDAO = new ClienteDAO();
+    private final ClienteController clienteController = new ClienteController(clienteDAO);
     private final PromocionDAO promocionDAO = new PromocionDAO();
     private final com.tienda.reporte.ReporteDAO reporteDAO = new com.tienda.reporte.ReporteDAO();
     private final VentaController ventaController = new VentaController(new VentaDAO());
@@ -52,7 +55,8 @@ public class JavaFXApp extends Application {
     public void start(Stage primaryStage) {
         TabPane tabPane = new TabPane();
         tabPane.getTabs().addAll(
-                new Tab("Clientes", createClientesPane()),
+            //[GRA-01] Separar dominio de la presentacion 
+                new Tab("Clientes", new ClientesPane(clienteController)),
                 new Tab("Inventario", createInventarioPane()),
                 new Tab("Ventas", createVentasPane()),
                 new Tab("Promociones", createPromocionesPane()),
@@ -80,86 +84,6 @@ public class JavaFXApp extends Application {
         primaryStage.setTitle("Sistema de Gestión de Abarrotes");
         primaryStage.setScene(scene);
         primaryStage.show();
-    }
-
-    private BorderPane createClientesPane() {
-        TableView<ClienteModel> table = new TableView<>();
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        table.getColumns().addAll(
-                createColumn("ID", "id", 60),
-                createColumn("Nombre", "nombre", 200),
-                createColumn("Dirección", "direccion", 250),
-                createColumn("Teléfono", "telefono", 140),
-                createColumn("Email", "email", 200)
-        );
-
-        Button refresh = new Button("Refrescar");
-        refresh.setOnAction(event -> table.getItems().setAll(clienteDAO.listarTodos()));
-
-        Button add = new Button("Agregar cliente");
-        add.setOnAction(e -> {
-            TextInputDialog d = new TextInputDialog();
-            d.setHeaderText("Ingrese nombre:");
-            d.showAndWait().ifPresent(nombre -> {
-                TextInputDialog d2 = new TextInputDialog(); d2.setHeaderText("Ingrese email:");
-                d2.showAndWait().ifPresent(email -> {
-                    TextInputDialog d3 = new TextInputDialog(); d3.setHeaderText("Ingrese teléfono:");
-                    d3.showAndWait().ifPresent(tel -> {
-                        TextInputDialog d4 = new TextInputDialog(); d4.setHeaderText("Ingrese dirección:");
-                        d4.showAndWait().ifPresent(dir -> {
-                            com.tienda.cliente.ClienteModel c = new com.tienda.cliente.ClienteModel();
-                            c.setNombre(nombre); c.setEmail(email); c.setTelefono(tel); c.setDireccion(dir);
-                            clienteDAO.registrar(c);
-                            refresh.fire();
-                        });
-                    });
-                });
-            });
-        });
-
-        Button edit = new Button("Editar cliente");
-        edit.setOnAction(e -> {
-            TextInputDialog idDialog = new TextInputDialog(); idDialog.setHeaderText("ID cliente a editar:");
-            idDialog.showAndWait().ifPresent(idStr -> {
-                try {
-                    int id = Integer.parseInt(idStr.trim());
-                    com.tienda.cliente.ClienteModel c = clienteDAO.buscar(id);
-                    if (c == null) { new Alert(AlertType.INFORMATION, "Cliente no encontrado").show(); return; }
-                    TextInputDialog dn = new TextInputDialog(c.getNombre()); dn.setHeaderText("Nombre:");
-                    dn.showAndWait().ifPresent(nombre -> { c.setNombre(nombre);
-                        TextInputDialog de = new TextInputDialog(c.getEmail()); de.setHeaderText("Email:");
-                        de.showAndWait().ifPresent(email -> { c.setEmail(email);
-                            TextInputDialog dt = new TextInputDialog(c.getTelefono()); dt.setHeaderText("Teléfono:");
-                            dt.showAndWait().ifPresent(tel -> { c.setTelefono(tel);
-                                TextInputDialog dd = new TextInputDialog(c.getDireccion()); dd.setHeaderText("Dirección:");
-                                dd.showAndWait().ifPresent(dir -> { c.setDireccion(dir); clienteDAO.actualizar(c); refresh.fire(); });
-                            });
-                        });
-                    });
-                } catch (NumberFormatException ex) { new Alert(AlertType.ERROR, "ID inválido").show(); }
-            });
-        });
-
-        Button del = new Button("Eliminar cliente");
-        del.setOnAction(e -> {
-            TextInputDialog idDialog = new TextInputDialog(); idDialog.setHeaderText("ID cliente a eliminar:");
-            idDialog.showAndWait().ifPresent(idStr -> {
-                try { int id = Integer.parseInt(idStr.trim()); clienteDAO.eliminar(id); refresh.fire(); }
-                catch (NumberFormatException ex) { new Alert(AlertType.ERROR, "ID inválido").show(); }
-            });
-        });
-
-        HBox btns = new HBox(8, refresh, add, edit, del);
-        btns.setAlignment(Pos.CENTER_LEFT);
-
-        VBox main = new VBox(10, btns, table);
-        main.setPadding(new Insets(18));
-        main.getStyleClass().add("card");
-        main.setFillWidth(true);
-        VBox.setVgrow(table, Priority.ALWAYS);
-        refresh.fire();
-
-        return new BorderPane(main);
     }
 
     private BorderPane createInventarioPane() {

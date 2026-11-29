@@ -3,6 +3,7 @@ package com.tienda.ui;
 import java.util.Scanner;
 
 import com.tienda.cliente.ClienteDAO;
+import com.tienda.cliente.ClienteController;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.cliente.ClienteView;
 import com.tienda.inventario.InventarioView;
@@ -23,7 +24,7 @@ import com.tienda.venta.VentaView;
 public class MainView {
 
     private final Scanner scanner = new Scanner(System.in);
-    private final ClienteDAO clienteDAO = new ClienteDAO();
+    private final ClienteController clienteController = new ClienteController(new ClienteDAO());
     private final ClienteView clienteView = new ClienteView();
     private final InventarioView inventarioView = new InventarioView();
     private final ProductoDAO productoDAO = new ProductoDAO();
@@ -79,14 +80,14 @@ public class MainView {
                 System.out.print("ID cliente: ");
                 try {
                     int id = Integer.parseInt(scanner.nextLine().trim());
-                    ClienteModel c = clienteDAO.buscar(id);
+                    ClienteModel c = clienteController.buscarCliente(id);
                     clienteView.mostrarCliente(c);
                 } catch (NumberFormatException e) {
                     System.out.println("ID inválido");
                 }
             }
             case "2" -> {
-                clienteView.mostrarClientesFrecuentes(clienteDAO.listarFrecuentes());
+                clienteView.mostrarClientesFrecuentes(clienteController.listarClientesFrecuentes());
             }
             case "3" -> {
                 ClienteModel c = new ClienteModel();
@@ -94,7 +95,7 @@ public class MainView {
                 System.out.print("Email: "); c.setEmail(scanner.nextLine().trim());
                 System.out.print("Teléfono: "); c.setTelefono(scanner.nextLine().trim());
                 System.out.print("Dirección: "); c.setDireccion(scanner.nextLine().trim());
-                clienteDAO.registrar(c);
+                clienteController.registrarCliente(c);
                 System.out.println("Cliente registrado con ID: " + c.getId());
             }
             default -> System.out.println("Volviendo al menú principal...");
