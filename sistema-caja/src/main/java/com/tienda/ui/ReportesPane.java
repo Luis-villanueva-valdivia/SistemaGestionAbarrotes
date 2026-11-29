@@ -12,10 +12,8 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextInputDialog;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -52,9 +50,9 @@ public class ReportesPane {
         TableView<ReporteModel> table = new TableView<>();
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         table.getColumns().addAll(
-            createColumn("Período", "periodo", 200),
-            createColumn("Cantidad Ventas", "cantidadVentas", 150),
-            createColumn("Total", "totalVentas", 150)
+            TablaUtil.crearColumna("Período", "periodo", 200),
+            TablaUtil.crearColumna("Cantidad Ventas", "cantidadVentas", 150),
+            TablaUtil.crearColumna("Total", "totalVentas", 150)
         );
 
         ComboBox<String> periodCombo = new ComboBox<>(FXCollections.observableArrayList("Diario", "Semanal", "Mensual", "Anual"));
@@ -98,10 +96,4 @@ public class ReportesPane {
         return new BorderPane(main);
     }
 
-    private <T> TableColumn<T, Object> createColumn(String title, String property, int width) {
-        TableColumn<T, Object> column = new TableColumn<>(title);
-        column.setCellValueFactory(new PropertyValueFactory<>(property));
-        column.setPrefWidth(width);
-        return column;
-    }
 }
