@@ -2,6 +2,7 @@ package com.tienda.ui;
 
 import java.util.Scanner;
 
+import com.tienda.cliente.ClienteController;
 import com.tienda.cliente.ClienteDAO;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.cliente.ClienteView;
@@ -29,7 +30,9 @@ public class MainView {
     private final ProductoDAO productoDAO = new ProductoDAO();
     private final VentaView ventaView = new VentaView();
     private final VentaDAO ventaDAO = new VentaDAO();
-    private final VentaController ventaController = new VentaController(ventaDAO);
+    // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): ventas en consola usa el mismo VentaController que JavaFX
+    private final VentaController ventaController =
+            new VentaController(ventaDAO, new ProductoDAO(), new ClienteController(new ClienteDAO()));
     private final PromocionDAO promocionDAO = new PromocionDAO();
     private final PromocionView promocionView = new PromocionView();
     private final ReporteController reporteController = new ReporteController();
@@ -180,6 +183,7 @@ public class MainView {
         }
     }
 
+    // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): el historial se pide a VentaController en lugar de VentaDAO
     private void menuVentas() {
         System.out.println("\n--- Ventas ---");
         System.out.println("1) Registrar venta");
@@ -189,14 +193,14 @@ public class MainView {
         String opt = scanner.nextLine().trim();
         switch (opt) {
             case "1" -> {
-                VentaModel v = ventaView.pedirDatosVenta(scanner);
+                VentaModel v = ventaView.pedirDatosVenta(scanner, ventaController);
                 if (v != null) {
                     ventaController.registrarVenta(v);
                     ventaView.mostrarVenta(v);
                     System.out.println("Venta registrada con ID: " + v.getId());
                 }
             }
-            case "2" -> ventaView.mostrarHistorial(ventaDAO.listarTodos());
+            case "2" -> ventaView.mostrarHistorial(ventaController.listarVentas());
             default -> System.out.println("Volviendo al menú principal...");
         }
     }

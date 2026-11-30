@@ -5,11 +5,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Scanner;
 
-import com.tienda.cliente.ClienteDAO;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.metodoPago.PagoEfectivo;
 import com.tienda.metodoPago.PagoTarjeta;
-import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
 
 public class VentaView {
@@ -33,10 +31,19 @@ public class VentaView {
         System.out.println("==================");
     }
 
-    // Recopila datos básicos para una venta: cliente + lista de productos (id + cantidad)
-    public VentaModel pedirDatosVenta(Scanner scanner) {
+    // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): la vista ya no crea ProductoDAO ni ClienteDAO; busca y suma con VentaController
+    /**
+     * Pide en consola los datos de una venta: el teléfono del cliente, los
+     * productos con su cantidad y el método de pago.
+     *
+     * @param scanner         entrada de la consola
+     * @param ventaController controlador que busca el cliente y los productos y
+     *                        calcula el total; creado con el constructor completo
+     * @return la venta lista para registrarse, o {@code null} si se cancela o no
+     *         tiene productos
+     */
+    public VentaModel pedirDatosVenta(Scanner scanner, VentaController ventaController) {
         VentaModel v = new VentaModel();
-        ProductoDAO productoDAO = new ProductoDAO();
         List<ProductoModel> seleccion = new ArrayList<>();
 
         // Pedir teléfono para verificar cliente registrado, o vacío para venta sin cliente
@@ -45,8 +52,7 @@ public class VentaView {
         if (telefono.isEmpty()) {
             v.setCliente(""); // venta sin cliente registrado
         } else {
-            ClienteDAO cdao = new ClienteDAO();
-            ClienteModel c = cdao.buscarPorTelefono(telefono);
+            ClienteModel c = ventaController.buscarClientePorTelefono(telefono);
             if (c != null) {
                 v.setCliente(c.getNombre());
                 System.out.println("Cliente verificado: " + c.getNombre());
@@ -67,8 +73,7 @@ public class VentaView {
             try { id = Integer.parseInt(s); } catch (NumberFormatException e) {
                 System.out.println("ID inválido."); continue;
             }
-            ProductoModel encontrado = productoDAO.listarTodos().stream()
-                    .filter(p -> p.getId() == id).findFirst().orElse(null);
+            ProductoModel encontrado = ventaController.buscarProducto(id);
             if (encontrado == null) {
                 System.out.println("Producto no encontrado para ID=" + id);
                 continue;
@@ -88,7 +93,7 @@ public class VentaView {
 
         v.setProductos(seleccion.toArray(new ProductoModel[0]));
         v.setFecha(new Date());
-        double total = seleccion.stream().mapToDouble(p -> p.getPrecio() * p.getCantidad()).sum();
+        double total = ventaController.calcularSubtotal(seleccion);
         v.setTotal(total);
 
         if (seleccion.isEmpty()) {
