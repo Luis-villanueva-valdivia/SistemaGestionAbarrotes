@@ -56,8 +56,6 @@ public class JavaFXApp extends Application {
                 new Tab("Ventas", createVentasPane()),
                 // [GRA-01] Separar dominio de la presentación.
                 new Tab("Promociones", new PromocionesPane().crearVista()),
-                // [GRA-01] Separar dominio de la presentación.
-                new Tab("Promociones", new PromocionesPane().crearVista()),
                 new Tab("Reportes", new ReportesPane(reporteController).crear())
         );
 

@@ -8,10 +8,8 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextInputDialog;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -37,9 +35,9 @@ public class PromocionesPane {
         TableView<PromocionModel> table = new TableView<>();
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         table.getColumns().addAll(
-                createColumn("ID", "id", 80),
-                createColumn("Descripción", "descripcion", 320),
-                createColumn("Descuento (%)", "porcentajeDescuento", 140)
+                TablaUtil.<PromocionModel>crearColumna("ID", "id", 80),
+                TablaUtil.<PromocionModel>crearColumna("Descripción", "descripcion", 320),
+                TablaUtil.<PromocionModel>crearColumna("Descuento (%)", "porcentajeDescuento", 140)
         );
 
         Button refresh = new Button("Refrescar promociones");
@@ -122,12 +120,5 @@ public class PromocionesPane {
         refresh.fire();
 
         return new BorderPane(main);
-    }
-
-    private <T> TableColumn<T, Object> createColumn(String title, String property, int width) {
-        TableColumn<T, Object> column = new TableColumn<>(title);
-        column.setCellValueFactory(new PropertyValueFactory<>(property));
-        column.setPrefWidth(width);
-        return column;
     }
 }
