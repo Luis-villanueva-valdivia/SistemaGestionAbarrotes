@@ -7,8 +7,6 @@ import com.tienda.cliente.ClienteDAO;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
-import com.tienda.promocion.PromocionDAO;
-import com.tienda.promocion.PromocionModel;
 import com.tienda.reporte.ReporteController;
 import com.tienda.venta.VentaController;
 import com.tienda.venta.VentaDAO;
@@ -45,7 +43,6 @@ public class JavaFXApp extends Application {
 
     private final ProductoDAO productoDAO = new ProductoDAO();
     private final ClienteDAO clienteDAO = new ClienteDAO();
-    private final PromocionDAO promocionDAO = new PromocionDAO();
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): reportes usa ReporteController, no ReporteDAO
     private final ReporteController reporteController = new ReporteController();
     private final VentaController ventaController = new VentaController(new VentaDAO());
@@ -57,7 +54,8 @@ public class JavaFXApp extends Application {
                 new Tab("Clientes", createClientesPane()),
                 new Tab("Inventario", createInventarioPane()),
                 new Tab("Ventas", createVentasPane()),
-                new Tab("Promociones", createPromocionesPane()),
+                // [GRA-01] Separar dominio de la presentación.
+                new Tab("Promociones", new PromocionesPane().crearVista()),
                 new Tab("Reportes", new ReportesPane(reporteController).crear())
         );
 
@@ -542,51 +540,6 @@ public class JavaFXApp extends Application {
         builder.append("==================");
         return builder.toString();
     }
-
-    private BorderPane createPromocionesPane() {
-        TableView<PromocionModel> table = new TableView<>();
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        table.getColumns().addAll(
-                createColumn("ID", "id", 80),
-                createColumn("Descripción", "descripcion", 320),
-                createColumn("Descuento (%)", "porcentajeDescuento", 140)
-        );
-
-        Button refresh = new Button("Refrescar promociones");
-        refresh.setOnAction(event -> table.getItems().setAll(promocionDAO.listarTodos()));
-
-        Button add = new Button("Agregar promocion");
-        add.setOnAction(e -> {
-            TextInputDialog d = new TextInputDialog(); d.setHeaderText("Descripción:");
-            d.showAndWait().ifPresent(desc -> {
-                TextInputDialog p = new TextInputDialog(); p.setHeaderText("Porcentaje (ej. 10):");
-                p.showAndWait().ifPresent(por -> { try { com.tienda.promocion.PromocionModel pm = new com.tienda.promocion.PromocionModel(); pm.setDescripcion(desc); pm.setPorcentajeDescuento(Double.parseDouble(por.trim())); promocionDAO.agregar(pm); refresh.fire(); } catch (Exception ex) { new Alert(AlertType.ERROR, "Porcentaje inválido").show(); } });
-            });
-        });
-
-        Button edit = new Button("Editar promocion");
-        edit.setOnAction(e -> {
-            TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID promocion a editar:");
-            idD.showAndWait().ifPresent(idStr -> {
-                try { int id = Integer.parseInt(idStr.trim()); TextInputDialog d = new TextInputDialog(); d.setHeaderText("Nueva descripción:"); d.showAndWait().ifPresent(desc -> { TextInputDialog p = new TextInputDialog(); p.setHeaderText("Nuevo porcentaje:"); p.showAndWait().ifPresent(por -> { try { com.tienda.promocion.PromocionModel pm = new com.tienda.promocion.PromocionModel(); pm.setId(id); pm.setDescripcion(desc); pm.setPorcentajeDescuento(Double.parseDouble(por.trim())); promocionDAO.actualizar(pm); refresh.fire(); } catch (Exception ex) { new Alert(AlertType.ERROR, "Porcentaje inválido").show(); } }); }); } catch (NumberFormatException ex) { new Alert(AlertType.ERROR, "ID inválido").show(); } });
-        });
-
-        Button del = new Button("Eliminar promocion");
-        del.setOnAction(e -> { TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID promocion a eliminar:"); idD.showAndWait().ifPresent(idStr -> { try { promocionDAO.eliminar(Integer.parseInt(idStr.trim())); refresh.fire(); } catch (Exception ex) { new Alert(AlertType.ERROR, "ID inválido").show(); } }); });
-
-        HBox btns = new HBox(8, refresh, add, edit, del);
-        btns.setAlignment(Pos.CENTER_LEFT);
-
-        VBox main = new VBox(10, btns, table);
-        main.setPadding(new Insets(18));
-        main.getStyleClass().add("card");
-        main.setFillWidth(true);
-        VBox.setVgrow(table, Priority.ALWAYS);
-        refresh.fire();
-
-        return new BorderPane(main);
-    }
-
     private String buildReport() {
         List<VentaModel> ventas = new VentaDAO().listarTodos();
         double totalVentas = ventas.stream().mapToDouble(VentaModel::getTotal).sum();
