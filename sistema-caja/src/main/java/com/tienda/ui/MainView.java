@@ -7,11 +7,12 @@ import com.tienda.cliente.ClienteDAO;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.cliente.ClienteView;
 import com.tienda.inventario.InventarioView;
+import com.tienda.inventario.MovimientoController;
 import com.tienda.inventario.MovimientoDAO;
 import com.tienda.inventario.MovimientoInventarioModel;
 import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
-import com.tienda.promocion.PromocionDAO;
+import com.tienda.promocion.PromocionController;
 import com.tienda.promocion.PromocionModel;
 import com.tienda.promocion.PromocionView;
 import com.tienda.reporte.ReporteController;
@@ -24,16 +25,16 @@ import com.tienda.venta.VentaView;
 public class MainView {
 
     private final Scanner scanner = new Scanner(System.in);
-    private final ClienteDAO clienteDAO = new ClienteDAO();
+    private final ClienteController clienteController = new ClienteController(new ClienteDAO());
     private final ClienteView clienteView = new ClienteView();
     private final InventarioView inventarioView = new InventarioView();
-    private final ProductoDAO productoDAO = new ProductoDAO();
+    private final MovimientoController movimientoController = new MovimientoController(new ProductoDAO(), new MovimientoDAO());
     private final VentaView ventaView = new VentaView();
     private final VentaDAO ventaDAO = new VentaDAO();
     // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): ventas en consola usa el mismo VentaController que JavaFX
     private final VentaController ventaController =
             new VentaController(ventaDAO, new ProductoDAO(), new ClienteController(new ClienteDAO()));
-    private final PromocionDAO promocionDAO = new PromocionDAO();
+    private final PromocionController promocionController = new PromocionController();
     private final PromocionView promocionView = new PromocionView();
     private final ReporteController reporteController = new ReporteController();
     private final ReporteView reporteView = new ReporteView();
@@ -68,7 +69,7 @@ public class MainView {
     private void menuReportes() {
         reporteView.mostrarMenu(scanner, reporteController);
     }
-
+    // [GRA-02] Separar dominio de la presentacion (Separate Domain from Presentation); menuClientes usa ClienteController en lugar de ClienteDAO
     private void menuClientes() {
         System.out.println("\n--- Clientes ---");
         System.out.println("1) Buscar cliente por ID");
@@ -82,14 +83,14 @@ public class MainView {
                 System.out.print("ID cliente: ");
                 try {
                     int id = Integer.parseInt(scanner.nextLine().trim());
-                    ClienteModel c = clienteDAO.buscar(id);
+                    ClienteModel c = clienteController.buscarCliente(id);
                     clienteView.mostrarCliente(c);
                 } catch (NumberFormatException e) {
                     System.out.println("ID inválido");
                 }
             }
             case "2" -> {
-                clienteView.mostrarClientesFrecuentes(clienteDAO.listarFrecuentes());
+                clienteView.mostrarClientesFrecuentes(clienteController.listarClientesFrecuentes());
             }
             case "3" -> {
                 ClienteModel c = new ClienteModel();
@@ -97,12 +98,14 @@ public class MainView {
                 System.out.print("Email: "); c.setEmail(scanner.nextLine().trim());
                 System.out.print("Teléfono: "); c.setTelefono(scanner.nextLine().trim());
                 System.out.print("Dirección: "); c.setDireccion(scanner.nextLine().trim());
-                clienteDAO.registrar(c);
+                clienteController.registrarCliente(c);
                 System.out.println("Cliente registrado con ID: " + c.getId());
             }
             default -> System.out.println("Volviendo al menú principal...");
         }
     }
+
+    // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): el menú usa MovimientoController en lugar de ProductoDAO y MovimientoDAO
 
     private void menuInventario() {
         System.out.println("\n--- Inventario ---");
@@ -116,19 +119,18 @@ public class MainView {
         System.out.print("Opción: ");
         String opt = scanner.nextLine().trim();
         switch (opt) {
-            case "1" -> inventarioView.mostrarProductos(productoDAO.listarTodos());
+            case "1" -> inventarioView.mostrarProductos(movimientoController.listarProductos());
             case "2" -> {
                 ProductoModel p = inventarioView.pedirDatosProducto(scanner);
                 if (p != null) {
-                    productoDAO.agregar(p);
+                    movimientoController.agregarProducto(p);
                     System.out.println("Producto agregado con ID: " + p.getId());
                 }
             }
             case "3" -> {
                 int id = inventarioView.pedirIdProducto(scanner);
                 if (id > 0) {
-                    ProductoModel encontrado = productoDAO.listarTodos().stream()
-                            .filter(x -> x.getId() == id).findFirst().orElse(null);
+                    ProductoModel encontrado = movimientoController.buscarProductoPorId(id);
                     if (encontrado == null) {
                         System.out.println("Producto no encontrado.");
                     } else {
@@ -136,7 +138,7 @@ public class MainView {
                         ProductoModel nuevo = inventarioView.pedirDatosProducto(scanner);
                         if (nuevo != null) {
                             nuevo.setId(id);
-                            productoDAO.actualizar(nuevo);
+                            movimientoController.actualizarProducto(nuevo);
                             System.out.println("Producto actualizado.");
                         }
                     }
@@ -145,7 +147,7 @@ public class MainView {
             case "4" -> {
                 int idDel = inventarioView.pedirIdProducto(scanner);
                 if (idDel > 0) {
-                    productoDAO.eliminar(idDel);
+                    movimientoController.eliminarProducto(idDel);
                     System.out.println("Producto eliminado (si existía).");
                 }
             }
@@ -157,17 +159,17 @@ public class MainView {
                     case "1" -> {
                         System.out.print("Código: ");
                         String codigo = scanner.nextLine().trim();
-                        inventarioView.mostrarProductos(productoDAO.getBuscador().buscarPorCodigo(codigo));
+                        inventarioView.mostrarProductos(movimientoController.buscarPorCodigo(codigo));
                     }
                     case "2" -> {
                         System.out.print("Nombre (parcial): ");
                         String nombre = scanner.nextLine().trim();
-                        inventarioView.mostrarProductos(productoDAO.getBuscador().buscarPorNombre(nombre));
+                        inventarioView.mostrarProductos(movimientoController.buscarPorNombre(nombre));
                     }
                     case "3" -> {
                         System.out.print("Categoría (parcial): ");
                         String cat = scanner.nextLine().trim();
-                        inventarioView.mostrarProductos(productoDAO.getBuscador().buscarPorCategoria(cat));
+                        inventarioView.mostrarProductos(movimientoController.buscarPorCategoria(cat));
                     }
                     default -> System.out.println("Opción de búsqueda inválida.");
                 }
@@ -175,7 +177,7 @@ public class MainView {
             case "6" -> {
                 MovimientoInventarioModel m = inventarioView.pedirDatosMovimiento(scanner);
                 if (m != null) {
-                    new MovimientoDAO().registrar(m);
+                    movimientoController.registrarMovimiento(m);
                     System.out.println("Movimiento registrado.");
                 }
             }
@@ -205,6 +207,7 @@ public class MainView {
         }
     }
 
+    // [GRA-02] Separar dominio de la presentación.
     private void menuPromociones() {
         System.out.println("\n--- Promociones ---");
         System.out.println("1) Listar promociones");
@@ -215,24 +218,24 @@ public class MainView {
         System.out.print("Opción: ");
         String opt = scanner.nextLine().trim();
         switch (opt) {
-            case "1" -> promocionView.mostrarPromociones(promocionDAO.listarTodos());
+            case "1" -> promocionView.mostrarPromociones(promocionController.listarPromociones());
             case "2" -> {
                 PromocionModel p = promocionView.pedirDatosPromocion(scanner);
                 if (p != null) {
-                    promocionDAO.agregar(p);
+                    promocionController.agregarPromocion(p);
                     System.out.println("Promoción agregada con ID: " + p.getId());
                 }
             }
             case "3" -> {
                 int id = promocionView.pedirIdPromocion(scanner);
                 if (id > 0) {
-                    PromocionModel existing = promocionDAO.buscarPorProducto(id);
+                    PromocionModel existing = promocionController.buscarPorProducto(id);
                     // buscarPorProducto no es ideal para buscar por id; simplificamos
                     System.out.println("Ingresa nuevos datos para la promoción:");
                     PromocionModel nuevo = promocionView.pedirDatosPromocion(scanner);
                     if (nuevo != null) {
                         nuevo.setId(id);
-                        promocionDAO.actualizar(nuevo);
+                        promocionController.actualizarPromocion(nuevo);
                         System.out.println("Promoción actualizada.");
                     }
                 }
@@ -240,7 +243,7 @@ public class MainView {
             case "4" -> {
                 int idDel = promocionView.pedirIdPromocion(scanner);
                 if (idDel > 0) {
-                    promocionDAO.eliminar(idDel);
+                    promocionController.eliminarPromocion(idDel);
                     System.out.println("Promoción eliminada (si existía).");
                 }
             }
