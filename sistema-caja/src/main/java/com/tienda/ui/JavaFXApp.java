@@ -5,6 +5,8 @@ import java.util.Optional;
 
 import com.tienda.cliente.ClienteDAO;
 import com.tienda.cliente.ClienteModel;
+import com.tienda.inventario.MovimientoController;
+import com.tienda.inventario.MovimientoDAO;
 import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
 import com.tienda.reporte.ReporteController;
@@ -46,13 +48,14 @@ public class JavaFXApp extends Application {
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): reportes usa ReporteController, no ReporteDAO
     private final ReporteController reporteController = new ReporteController();
     private final VentaController ventaController = new VentaController(new VentaDAO());
+    private final MovimientoController movimientoController = new MovimientoController(productoDAO, new MovimientoDAO());
 
     @Override
     public void start(Stage primaryStage) {
         TabPane tabPane = new TabPane();
         tabPane.getTabs().addAll(
                 new Tab("Clientes", createClientesPane()),
-                new Tab("Inventario", createInventarioPane()),
+                new Tab("Inventario", new InventarioPane(movimientoController).crear()),
                 new Tab("Ventas", createVentasPane()),
                 // [GRA-01] Separar dominio de la presentación.
                 new Tab("Promociones", new PromocionesPane().crearVista()),
@@ -153,146 +156,6 @@ public class JavaFXApp extends Application {
         btns.setAlignment(Pos.CENTER_LEFT);
 
         VBox main = new VBox(10, btns, table);
-        main.setPadding(new Insets(18));
-        main.getStyleClass().add("card");
-        main.setFillWidth(true);
-        VBox.setVgrow(table, Priority.ALWAYS);
-        refresh.fire();
-
-        return new BorderPane(main);
-    }
-
-    private BorderPane createInventarioPane() {
-        TableView<ProductoModel> table = new TableView<>();
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        table.getColumns().addAll(
-                createColumn("ID", "id", 60),
-                createColumn("Nombre", "nombre", 220),
-                createColumn("Precio", "precio", 100),
-                createColumn("Cantidad", "cantidad", 90),
-                createColumn("Código", "codigo", 120),
-                createColumn("Proveedor", "proveedor", 160),
-                createColumn("Categoría", "categoria", 150)
-        );
-
-        Button refresh = new Button("Refrescar inventario");
-        refresh.setOnAction(event -> table.getItems().setAll(productoDAO.listarTodos()));
-
-        Button add = new Button("Agregar producto");
-        add.setOnAction(e -> {
-            TextInputDialog dn = new TextInputDialog(); dn.setHeaderText("Nombre:");
-            dn.showAndWait().ifPresent(nombre -> {
-                try {
-                    TextInputDialog dp = new TextInputDialog(); dp.setHeaderText("Precio:");
-                    dp.showAndWait().ifPresent(pre -> {
-                        TextInputDialog dc = new TextInputDialog(); dc.setHeaderText("Cantidad:");
-                        dc.showAndWait().ifPresent(cant -> {
-                            com.tienda.producto.ProductoModel p = new com.tienda.producto.ProductoModel();
-                            p.setNombre(nombre);
-                            try { p.setPrecio(Double.parseDouble(pre.trim())); } catch (Exception ex) {}
-                            try { p.setCantidad(Integer.parseInt(cant.trim())); } catch (Exception ex) {}
-                            TextInputDialog dCodigo = new TextInputDialog(); dCodigo.setHeaderText("Código (opcional):");
-                            dCodigo.showAndWait().ifPresent(code -> p.setCodigo(code.trim()));
-                            TextInputDialog dProv = new TextInputDialog(); dProv.setHeaderText("Proveedor (opcional):");
-                            dProv.showAndWait().ifPresent(prov -> p.setProveedor(prov.trim()));
-                            TextInputDialog dCat = new TextInputDialog(); dCat.setHeaderText("Categoría (opcional):");
-                            dCat.showAndWait().ifPresent(cat -> p.setCategoria(cat.trim()));
-                            productoDAO.agregar(p); refresh.fire();
-                        });
-                    });
-                } catch (Exception ex) { new Alert(AlertType.ERROR, "Entrada inválida").show(); }
-            });
-        });
-
-        Button edit = new Button("Editar producto");
-        edit.setOnAction(e -> {
-            TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID producto a editar:");
-            idD.showAndWait().ifPresent(idStr -> {
-                try {
-                    int id = Integer.parseInt(idStr.trim());
-                    com.tienda.producto.ProductoModel p = productoDAO.listarTodos().stream().filter(x -> x.getId() == id).findFirst().orElse(null);
-                    if (p == null) { new Alert(AlertType.INFORMATION, "Producto no encontrado").show(); return; }
-                    TextInputDialog nn = new TextInputDialog(p.getNombre()); nn.setHeaderText("Nombre:");
-                    nn.showAndWait().ifPresent(nombre -> { p.setNombre(nombre);
-                        TextInputDialog pp = new TextInputDialog(String.valueOf(p.getPrecio())); pp.setHeaderText("Precio:");
-                        pp.showAndWait().ifPresent(pre -> { try { p.setPrecio(Double.parseDouble(pre.trim())); } catch (Exception ex) {};
-                            TextInputDialog pc = new TextInputDialog(p.getCodigo() == null ? "" : p.getCodigo()); pc.setHeaderText("Código (opcional):");
-                            pc.showAndWait().ifPresent(code -> p.setCodigo(code.trim()));
-                            TextInputDialog prov = new TextInputDialog(p.getProveedor() == null ? "" : p.getProveedor()); prov.setHeaderText("Proveedor (opcional):");
-                            prov.showAndWait().ifPresent(pr -> p.setProveedor(pr.trim()));
-                            TextInputDialog cat = new TextInputDialog(p.getCategoria() == null ? "" : p.getCategoria()); cat.setHeaderText("Categoría (opcional):");
-                            cat.showAndWait().ifPresent(ca -> p.setCategoria(ca.trim()));
-                            productoDAO.actualizar(p); refresh.fire(); });
-                    });
-                } catch (NumberFormatException ex) { new Alert(AlertType.ERROR, "ID inválido").show(); }
-            });
-        });
-
-        Button del = new Button("Eliminar producto");
-        del.setOnAction(e -> {
-            TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID producto a eliminar:");
-            idD.showAndWait().ifPresent(idStr -> { try { productoDAO.eliminar(Integer.parseInt(idStr.trim())); refresh.fire(); } catch (Exception ex) { new Alert(AlertType.ERROR, "ID inválido").show(); } });
-        });
-
-        Button mov = new Button("Registrar movimiento");
-        mov.setOnAction(e -> {
-            TextInputDialog pid = new TextInputDialog(); pid.setHeaderText("ID producto:");
-            pid.showAndWait().ifPresent(pidStr -> {
-                TextInputDialog tt = new TextInputDialog(); tt.setHeaderText("Tipo (ENTRADA/SALIDA):");
-                tt.showAndWait().ifPresent(tipo -> {
-                    // Normalizar tipo: eliminar AJUSTE (tratar como ENTRADA)
-                    String tipoNorm = tipo.trim().equalsIgnoreCase("AJUSTE") ? "ENTRADA" : tipo.trim().toUpperCase();
-                    if (!tipoNorm.equalsIgnoreCase("ENTRADA") && !tipoNorm.equalsIgnoreCase("SALIDA")) {
-                        new Alert(AlertType.ERROR, "Tipo inválido. Use ENTRADA o SALIDA.").show();
-                        return;
-                    }
-                    TextInputDialog cq = new TextInputDialog(); cq.setHeaderText("Cantidad:");
-                    cq.showAndWait().ifPresent(cqStr -> {
-                        try {
-                            com.tienda.inventario.MovimientoInventarioModel m = new com.tienda.inventario.MovimientoInventarioModel();
-                            m.setProductoId(Integer.parseInt(pidStr.trim()));
-                            m.setTipo(tipoNorm);
-                            m.setCantidad(Integer.parseInt(cqStr.trim()));
-                            m.setFecha(java.time.LocalDateTime.now().toString());
-                            new com.tienda.inventario.MovimientoDAO().registrar(m);
-                            new Alert(AlertType.INFORMATION, "Movimiento registrado").show();
-                        } catch (Exception ex) { new Alert(AlertType.ERROR, "Entrada inválida").show(); }
-                    });
-                });
-            });
-        });
-
-        HBox btns = new HBox(8, refresh, add, edit, del, mov);
-        btns.setAlignment(Pos.CENTER_LEFT);
-
-        // Añadir botón de búsqueda que usa BuscarProductoService
-        Button search = new Button("Buscar producto");
-        search.setOnAction(ev -> {
-            TextInputDialog tipoD = new TextInputDialog(); tipoD.setHeaderText("Buscar por: id/codigo/categoria");
-            tipoD.showAndWait().ifPresent(tipo -> {
-                String t = tipo.trim().toLowerCase();
-                com.tienda.producto.BuscarProductoService buscador = productoDAO.getBuscador();
-                if (t.equals("id")) {
-                    TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID:");
-                    idD.showAndWait().ifPresent(idStr -> {
-                        try {
-                            int id = Integer.parseInt(idStr.trim());
-                            table.getItems().setAll(buscador.buscarPorId(id));
-                        } catch (NumberFormatException ex) { new Alert(AlertType.ERROR, "ID inválido").show(); }
-                    });
-                } else if (t.equals("codigo")) {
-                    TextInputDialog cD = new TextInputDialog(); cD.setHeaderText("Código:");
-                    cD.showAndWait().ifPresent(code -> table.getItems().setAll(buscador.buscarPorCodigo(code.trim())));
-                } else if (t.equals("categoria")) {
-                    TextInputDialog cD = new TextInputDialog(); cD.setHeaderText("Categoría (parcial):");
-                    cD.showAndWait().ifPresent(cat -> table.getItems().setAll(buscador.buscarPorCategoria(cat.trim())));
-                } else {
-                    new Alert(AlertType.INFORMATION, "Opción inválida. Use id, codigo o categoria.").show();
-                }
-            });
-        });
-
-        VBox main = new VBox(10, btns, search, table);
         main.setPadding(new Insets(18));
         main.getStyleClass().add("card");
         main.setFillWidth(true);
