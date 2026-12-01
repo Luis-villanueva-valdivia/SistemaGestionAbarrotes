@@ -8,8 +8,7 @@ import com.tienda.cliente.ClienteController;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
-import com.tienda.promocion.PromocionDAO;
-import com.tienda.promocion.PromocionModel;
+import com.tienda.reporte.ReporteController;
 import com.tienda.venta.VentaController;
 import com.tienda.venta.VentaDAO;
 import com.tienda.venta.VentaModel;
@@ -46,21 +45,24 @@ public class JavaFXApp extends Application {
 
     private final ProductoDAO productoDAO = new ProductoDAO();
     private final ClienteDAO clienteDAO = new ClienteDAO();
+    // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): la pestaña sale de JavaFXApp y usa ClienteController en lugar de ClienteDAO
     private final ClienteController clienteController = new ClienteController(clienteDAO);
     private final PromocionDAO promocionDAO = new PromocionDAO();
     private final com.tienda.reporte.ReporteDAO reporteDAO = new com.tienda.reporte.ReporteDAO();
+    //[GRA-01] Separar dominio de la presentacion (Separate Domain from Presentation): reportes usa ReporteController, no ReporteDAO
+    private final ReporteController reporteController = new ReporteController();
+
     private final VentaController ventaController = new VentaController(new VentaDAO());
 
     @Override
     public void start(Stage primaryStage) {
         TabPane tabPane = new TabPane();
         tabPane.getTabs().addAll(
-            //[GRA-01] Separar dominio de la presentacion 
                 new Tab("Clientes", new ClientesPane(clienteController)),
                 new Tab("Inventario", createInventarioPane()),
                 new Tab("Ventas", createVentasPane()),
-                new Tab("Promociones", createPromocionesPane()),
-                new Tab("Reportes", createReportesPane())
+                new Tab("Promociones", new PromocionesPane().crearVista()),
+                new Tab("Reportes", new ReportesPane(reporteController).crear())
         );
 
         tabPane.getTabs().forEach(tab -> tab.setClosable(false));
@@ -464,101 +466,6 @@ public class JavaFXApp extends Application {
         builder.append("==================");
         return builder.toString();
     }
-
-    private BorderPane createPromocionesPane() {
-        TableView<PromocionModel> table = new TableView<>();
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        table.getColumns().addAll(
-                createColumn("ID", "id", 80),
-                createColumn("Descripción", "descripcion", 320),
-                createColumn("Descuento (%)", "porcentajeDescuento", 140)
-        );
-
-        Button refresh = new Button("Refrescar promociones");
-        refresh.setOnAction(event -> table.getItems().setAll(promocionDAO.listarTodos()));
-
-        Button add = new Button("Agregar promocion");
-        add.setOnAction(e -> {
-            TextInputDialog d = new TextInputDialog(); d.setHeaderText("Descripción:");
-            d.showAndWait().ifPresent(desc -> {
-                TextInputDialog p = new TextInputDialog(); p.setHeaderText("Porcentaje (ej. 10):");
-                p.showAndWait().ifPresent(por -> { try { com.tienda.promocion.PromocionModel pm = new com.tienda.promocion.PromocionModel(); pm.setDescripcion(desc); pm.setPorcentajeDescuento(Double.parseDouble(por.trim())); promocionDAO.agregar(pm); refresh.fire(); } catch (Exception ex) { new Alert(AlertType.ERROR, "Porcentaje inválido").show(); } });
-            });
-        });
-
-        Button edit = new Button("Editar promocion");
-        edit.setOnAction(e -> {
-            TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID promocion a editar:");
-            idD.showAndWait().ifPresent(idStr -> {
-                try { int id = Integer.parseInt(idStr.trim()); TextInputDialog d = new TextInputDialog(); d.setHeaderText("Nueva descripción:"); d.showAndWait().ifPresent(desc -> { TextInputDialog p = new TextInputDialog(); p.setHeaderText("Nuevo porcentaje:"); p.showAndWait().ifPresent(por -> { try { com.tienda.promocion.PromocionModel pm = new com.tienda.promocion.PromocionModel(); pm.setId(id); pm.setDescripcion(desc); pm.setPorcentajeDescuento(Double.parseDouble(por.trim())); promocionDAO.actualizar(pm); refresh.fire(); } catch (Exception ex) { new Alert(AlertType.ERROR, "Porcentaje inválido").show(); } }); }); } catch (NumberFormatException ex) { new Alert(AlertType.ERROR, "ID inválido").show(); } });
-        });
-
-        Button del = new Button("Eliminar promocion");
-        del.setOnAction(e -> { TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID promocion a eliminar:"); idD.showAndWait().ifPresent(idStr -> { try { promocionDAO.eliminar(Integer.parseInt(idStr.trim())); refresh.fire(); } catch (Exception ex) { new Alert(AlertType.ERROR, "ID inválido").show(); } }); });
-
-        HBox btns = new HBox(8, refresh, add, edit, del);
-        btns.setAlignment(Pos.CENTER_LEFT);
-
-        VBox main = new VBox(10, btns, table);
-        main.setPadding(new Insets(18));
-        main.getStyleClass().add("card");
-        main.setFillWidth(true);
-        VBox.setVgrow(table, Priority.ALWAYS);
-        refresh.fire();
-
-        return new BorderPane(main);
-    }
-
-    private BorderPane createReportesPane() {
-        TableView<com.tienda.reporte.ReporteModel> table = new TableView<>();
-        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
-        table.getColumns().addAll(
-            createColumn("Período", "periodo", 200),
-            createColumn("Cantidad Ventas", "cantidadVentas", 150),
-            createColumn("Total", "totalVentas", 150)
-        );
-
-        ComboBox<String> periodCombo = new ComboBox<>(FXCollections.observableArrayList("Diario", "Semanal", "Mensual", "Anual"));
-        periodCombo.setValue("Diario");
-
-        Button generate = new Button("Generar Reporte");
-        generate.setOnAction(event -> {
-            String periodo = periodCombo.getValue().toLowerCase();
-            List<com.tienda.reporte.ReporteModel> reporte = reporteDAO.reporteVentas(periodo);
-            table.getItems().setAll(reporte);
-        });
-
-        Button invBtn = new Button("Reporte Inventario");
-        invBtn.setOnAction(ev -> {
-            List<com.tienda.reporte.ReporteModel> inv = reporteDAO.reporteInventario();
-            table.getItems().setAll(inv);
-        });
-
-        Button prodById = new Button("Producto por ID");
-        prodById.setOnAction(ev -> {
-            TextInputDialog idD = new TextInputDialog(); idD.setHeaderText("ID producto:");
-            idD.showAndWait().ifPresent(idStr -> { try { int id = Integer.parseInt(idStr.trim()); com.tienda.reporte.ReporteModel r = new com.tienda.reporte.ReporteDAO().productoVendidoPorId(id); if (r != null) table.getItems().setAll(r); else new Alert(AlertType.INFORMATION, "Sin resultados").show(); } catch (Exception ex) { new Alert(AlertType.ERROR, "ID inválido").show(); } });
-        });
-
-        Button byCat = new Button("Productos por categoría");
-        byCat.setOnAction(ev -> {
-            TextInputDialog catD = new TextInputDialog(); catD.setHeaderText("Categoría (parcial):");
-            catD.showAndWait().ifPresent(cat -> table.getItems().setAll(new com.tienda.reporte.ReporteDAO().productosVendidosPorCategoria(cat)));
-        });
-
-        HBox controls = new HBox(10, new Label("Período:"), periodCombo, generate, invBtn, prodById, byCat);
-        controls.setPadding(new Insets(0, 0, 10, 0));
-
-        VBox main = new VBox(10, controls, table);
-        main.setPadding(new Insets(18));
-        main.getStyleClass().add("card");
-        main.setFillWidth(true);
-        VBox.setVgrow(table, Priority.ALWAYS);
-        generate.fire();
-
-        return new BorderPane(main);
-    }
-
     private String buildReport() {
         List<VentaModel> ventas = new VentaDAO().listarTodos();
         double totalVentas = ventas.stream().mapToDouble(VentaModel::getTotal).sum();
