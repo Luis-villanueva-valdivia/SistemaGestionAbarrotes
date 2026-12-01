@@ -7,10 +7,8 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextInputDialog;
-import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -19,8 +17,7 @@ import javafx.scene.layout.VBox;
 /**
  * Panel de interfaz gráfica JavaFX para la gestión de clientes.
  */
-// [GRA-01] Separar dominio de la presentación
-
+// [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation); panel extraido de JavaFXApp usando ClienteController
 public class ClientesPane extends BorderPane {
 
     private final ClienteController clienteController;
@@ -39,11 +36,11 @@ public class ClientesPane extends BorderPane {
         TableView<ClienteModel> table = new TableView<>();
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         table.getColumns().addAll(
-                createColumn("ID", "id", 60),
-                createColumn("Nombre", "nombre", 200),
-                createColumn("Dirección", "direccion", 250),
-                createColumn("Teléfono", "telefono", 140),
-                createColumn("Email", "email", 200)
+                TablaUtil.crearColumna("ID", "id", 60),
+                TablaUtil.crearColumna("Nombre", "nombre", 200),
+                TablaUtil.crearColumna("Dirección", "direccion", 250),
+                TablaUtil.crearColumna("Teléfono", "telefono", 140),
+                TablaUtil.crearColumna("Email", "email", 200)
         );
 
         Button refresh = new Button("Refrescar");
@@ -113,12 +110,6 @@ public class ClientesPane extends BorderPane {
         refresh.fire();
 
         setCenter(main);
-    }
-        private <T> TableColumn<T, Object> createColumn(String title, String property, int width) {
-        TableColumn<T, Object> column = new TableColumn<>(title);
-        column.setCellValueFactory(new PropertyValueFactory<>(property));
-        column.setPrefWidth(width);
-        return column;
     }
 
 }

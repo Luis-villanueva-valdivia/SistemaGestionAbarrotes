@@ -8,6 +8,7 @@ import com.tienda.cliente.ClienteController;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
+import com.tienda.promocion.PromocionDAO;
 import com.tienda.reporte.ReporteController;
 import com.tienda.venta.VentaController;
 import com.tienda.venta.VentaDAO;
