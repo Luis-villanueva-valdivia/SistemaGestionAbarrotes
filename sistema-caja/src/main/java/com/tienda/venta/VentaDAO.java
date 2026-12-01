@@ -127,6 +127,7 @@ public class VentaDAO implements IVentaDAO {
     }
 
     // Método de apoyo para la vista que lista las ventas desde la BD
+    @Override
     public List<VentaModel> listarTodos() {
         List<VentaModel> lista = new ArrayList<>();
         if (conn == null) return lista;
