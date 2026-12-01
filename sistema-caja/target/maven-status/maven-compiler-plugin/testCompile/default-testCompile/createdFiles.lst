@@ -1,1 +1,14 @@
-com\tienda\AppTest.class
+com\tienda\inventario\MovimientoDAOTest.class
+com\tienda\inventario\MovimientoControllerTest.class
+com\tienda\cliente\ClienteControllerTest$ClienteDAOFalso.class
+com\tienda\cliente\ClienteControllerTest.class
+com\tienda\venta\VentaControllerTest$VentaDAOFalso.class
+com\tienda\EjemplosBasePruebasTest$VentaDAOFalso.class
+com\tienda\reporte\ReporteDAOTest.class
+com\tienda\promocion\PromocionViewTest.class
+com\tienda\venta\VentaControllerTest.class
+com\tienda\inventario\MovimientoControllerTest$ProductoDAOFalso.class
+com\tienda\EjemplosBasePruebasTest.class
+com\tienda\cliente\ClienteDAOTest.class
+com\tienda\promocion\PromocionDAOTest.class
+com\tienda\venta\VentaDAOTest.class

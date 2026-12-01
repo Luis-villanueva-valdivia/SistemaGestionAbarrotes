@@ -1,6 +1,8 @@
+com\tienda\ui\TablaUtil.class
 com\tienda\cliente\ClienteController.class
 com\tienda\ui\MainView.class
 com\tienda\inventario\MovimientoInventarioModel.class
+com\tienda\ui\PromocionesPane.class
 com\tienda\inventario\IMovimientoDAO.class
 com\tienda\promocion\IPromocionDAO.class
 com\tienda\util\ConexionDB.class
@@ -16,6 +18,7 @@ com\tienda\inventario\MovimientoController.class
 com\tienda\promocion\PromocionController.class
 com\tienda\venta\VentaController.class
 com\tienda\promocion\PromocionDAO.class
+com\tienda\ui\ReportesPane.class
 com\tienda\venta\VentaDAO.class
 com\tienda\metodoPago\PagoTarjeta.class
 com\tienda\cliente\ClienteView.class
@@ -24,10 +27,12 @@ com\tienda\producto\BuscarProductoService.class
 com\tienda\metodoPago\PagoEfectivo.class
 com\tienda\App.class
 com\tienda\inventario\MovimientoDAO.class
+com\tienda\ui\InventarioPane.class
 com\tienda\cliente\ClienteDAO.class
 com\tienda\producto\ProductoModel.class
 com\tienda\cliente\IClienteDAO.class
 com\tienda\cliente\ClienteModel.class
+com\tienda\ui\ClientesPane.class
 com\tienda\reporte\ReporteDAO.class
 com\tienda\reporte\ReporteView.class
 com\tienda\promocion\PromocionModel.class

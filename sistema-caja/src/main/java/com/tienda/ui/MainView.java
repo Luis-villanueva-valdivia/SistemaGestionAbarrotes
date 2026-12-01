@@ -7,6 +7,7 @@ import com.tienda.cliente.ClienteController;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.cliente.ClienteView;
 import com.tienda.inventario.InventarioView;
+import com.tienda.inventario.MovimientoController;
 import com.tienda.inventario.MovimientoDAO;
 import com.tienda.inventario.MovimientoInventarioModel;
 import com.tienda.producto.ProductoDAO;
@@ -27,7 +28,7 @@ public class MainView {
     private final ClienteController clienteController = new ClienteController(new ClienteDAO());
     private final ClienteView clienteView = new ClienteView();
     private final InventarioView inventarioView = new InventarioView();
-    private final ProductoDAO productoDAO = new ProductoDAO();
+    private final MovimientoController movimientoController = new MovimientoController(new ProductoDAO(), new MovimientoDAO());
     private final VentaView ventaView = new VentaView();
     private final VentaDAO ventaDAO = new VentaDAO();
     private final VentaController ventaController = new VentaController(ventaDAO);
@@ -102,6 +103,8 @@ public class MainView {
         }
     }
 
+    // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): el menú usa MovimientoController en lugar de ProductoDAO y MovimientoDAO
+
     private void menuInventario() {
         System.out.println("\n--- Inventario ---");
         System.out.println("1) Listar productos");
@@ -114,19 +117,18 @@ public class MainView {
         System.out.print("Opción: ");
         String opt = scanner.nextLine().trim();
         switch (opt) {
-            case "1" -> inventarioView.mostrarProductos(productoDAO.listarTodos());
+            case "1" -> inventarioView.mostrarProductos(movimientoController.listarProductos());
             case "2" -> {
                 ProductoModel p = inventarioView.pedirDatosProducto(scanner);
                 if (p != null) {
-                    productoDAO.agregar(p);
+                    movimientoController.agregarProducto(p);
                     System.out.println("Producto agregado con ID: " + p.getId());
                 }
             }
             case "3" -> {
                 int id = inventarioView.pedirIdProducto(scanner);
                 if (id > 0) {
-                    ProductoModel encontrado = productoDAO.listarTodos().stream()
-                            .filter(x -> x.getId() == id).findFirst().orElse(null);
+                    ProductoModel encontrado = movimientoController.buscarProductoPorId(id);
                     if (encontrado == null) {
                         System.out.println("Producto no encontrado.");
                     } else {
@@ -134,7 +136,7 @@ public class MainView {
                         ProductoModel nuevo = inventarioView.pedirDatosProducto(scanner);
                         if (nuevo != null) {
                             nuevo.setId(id);
-                            productoDAO.actualizar(nuevo);
+                            movimientoController.actualizarProducto(nuevo);
                             System.out.println("Producto actualizado.");
                         }
                     }
@@ -143,7 +145,7 @@ public class MainView {
             case "4" -> {
                 int idDel = inventarioView.pedirIdProducto(scanner);
                 if (idDel > 0) {
-                    productoDAO.eliminar(idDel);
+                    movimientoController.eliminarProducto(idDel);
                     System.out.println("Producto eliminado (si existía).");
                 }
             }
@@ -155,17 +157,17 @@ public class MainView {
                     case "1" -> {
                         System.out.print("Código: ");
                         String codigo = scanner.nextLine().trim();
-                        inventarioView.mostrarProductos(productoDAO.getBuscador().buscarPorCodigo(codigo));
+                        inventarioView.mostrarProductos(movimientoController.buscarPorCodigo(codigo));
                     }
                     case "2" -> {
                         System.out.print("Nombre (parcial): ");
                         String nombre = scanner.nextLine().trim();
-                        inventarioView.mostrarProductos(productoDAO.getBuscador().buscarPorNombre(nombre));
+                        inventarioView.mostrarProductos(movimientoController.buscarPorNombre(nombre));
                     }
                     case "3" -> {
                         System.out.print("Categoría (parcial): ");
                         String cat = scanner.nextLine().trim();
-                        inventarioView.mostrarProductos(productoDAO.getBuscador().buscarPorCategoria(cat));
+                        inventarioView.mostrarProductos(movimientoController.buscarPorCategoria(cat));
                     }
                     default -> System.out.println("Opción de búsqueda inválida.");
                 }
@@ -173,7 +175,7 @@ public class MainView {
             case "6" -> {
                 MovimientoInventarioModel m = inventarioView.pedirDatosMovimiento(scanner);
                 if (m != null) {
-                    new MovimientoDAO().registrar(m);
+                    movimientoController.registrarMovimiento(m);
                     System.out.println("Movimiento registrado.");
                 }
             }
