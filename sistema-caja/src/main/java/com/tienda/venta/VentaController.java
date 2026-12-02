@@ -63,17 +63,16 @@ public class VentaController {
         }
     }
 
-    // [MOV-01] Move Method: el subtotal de cada producto se pide a ProductoModel
-    // Calcular total de venta
+    // [MOV-02] Move Method: delega el total a VentaModel.calcularTotal()
+    /**
+     * Calcula el total de una venta sumando el subtotal de cada producto.
+     * Delega en {@link VentaModel#calcularTotal()}.
+     *
+     * @param v venta con sus productos; no debe ser {@code null}
+     * @return total de la venta, sin descuentos
+     */
     public double calcularTotal(VentaModel v) {
-
-        double total = 0;
-
-        for (ProductoModel p : v.getProductos()) {
-            total += p.calcularSubtotal();
-        }
-
-        return total;
+        return v.calcularTotal();
     }
 
     // Aplicar descuento

@@ -43,4 +43,20 @@ public class VentaModel {
     public void setNumeroTarjeta(String numeroTarjeta) { this.numeroTarjeta = numeroTarjeta; }
     public void setMontoPagado(double montoPagado) { this.montoPagado = montoPagado; }
     public void setCambio(double cambio) { this.cambio = cambio; }
+
+    // [MOV-02] Move Method: el total se calcula en la venta, que es quien tiene los productos
+    /**
+     * Calcula el total de la venta sumando el subtotal de cada producto.
+     *
+     * <p>No usa el total guardado ni el descuento: solo precio por cantidad.</p>
+     *
+     * @return suma de los subtotales; 0 si la venta no tiene productos
+     */
+    public double calcularTotal() {
+        double total = 0;
+        for (ProductoModel p : getProductos()) {
+            total += p.calcularSubtotal();
+        }
+        return total;
+    }
 }
