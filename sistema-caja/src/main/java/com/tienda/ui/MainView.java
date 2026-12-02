@@ -39,9 +39,12 @@ public class MainView {
     private final ReporteController reporteController = new ReporteController();
     private final ReporteView reporteView = new ReporteView();
 
+    // [CON-07] Remove Control Flag
+    /**
+     * Muestra el menú principal y procesa opciones hasta que el usuario elige salir.
+     */
     public void mostrarMenu() {
-        boolean running = true;
-        while (running) {
+        while (true) {
             System.out.println("\n=== SISTEMA DE CAJA - MENU PRINCIPAL ===");
             System.out.println("1) Clientes");
             System.out.println("2) Inventario");
@@ -58,8 +61,8 @@ public class MainView {
                 case "4" -> menuPromociones();
                 case "5" -> menuReportes();
                 case "0" -> {
-                    running = false;
                     System.out.println("Saliendo...");
+                    return;
                 }
                 default -> System.out.println("Opción inválida");
             }
