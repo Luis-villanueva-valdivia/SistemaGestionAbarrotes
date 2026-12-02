@@ -1,16 +1,26 @@
 package com.tienda.inventario;
 
+import java.time.LocalDateTime;
+
 // [DAT-05] Replace Type Code with Class: el tipo de movimiento usa el enum TipoMovimiento
+// [DAT-06] Replace Data Value with Object: la fecha del movimiento usa el objeto FechaMovimiento
 public class MovimientoInventarioModel {
     private int id;
-    private String fecha;
+    private FechaMovimiento fecha;
     private TipoMovimiento tipo;
     private int cantidad;
     private int productoId;
 
     // Getters
     public int getId() { return id; }
-    public String getFecha() { return fecha; }
+
+    // [DAT-06] Replace Data Value with Object
+    /**
+     * Obtiene el objeto de fecha del movimiento de inventario.
+     *
+     * @return objeto {@link FechaMovimiento} del movimiento
+     */
+    public FechaMovimiento getFecha() { return fecha; }
 
     // [DAT-05] Replace Type Code with Class
     /**
@@ -24,7 +34,34 @@ public class MovimientoInventarioModel {
 
     // Setters
     public void setId(int id) { this.id = id; }
-    public void setFecha(String fecha) { this.fecha = fecha; }
+
+    // [DAT-06] Replace Data Value with Object
+    /**
+     * Establece la fecha del movimiento de inventario.
+     *
+     * @param fecha objeto {@link FechaMovimiento} a asignar
+     */
+    public void setFecha(FechaMovimiento fecha) { this.fecha = fecha; }
+
+    // [DAT-06] Replace Data Value with Object: sobrecarga para asignar LocalDateTime directamente
+    /**
+     * Establece la fecha del movimiento a partir de un {@link LocalDateTime}.
+     *
+     * @param fechaHora fecha y hora a asignar
+     */
+    public void setFecha(LocalDateTime fechaHora) {
+        this.fecha = fechaHora != null ? new FechaMovimiento(fechaHora) : null;
+    }
+
+    // [DAT-06] Replace Data Value with Object: sobrecarga de compatibilidad para clientes existentes
+    /**
+     * Establece la fecha del movimiento a partir de una cadena de texto.
+     *
+     * @param fecha texto con la fecha del movimiento
+     */
+    public void setFecha(String fecha) {
+        this.fecha = fecha != null ? new FechaMovimiento(fecha) : null;
+    }
 
     // [DAT-05] Replace Type Code with Class
     /**

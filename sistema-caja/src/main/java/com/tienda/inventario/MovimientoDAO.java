@@ -26,8 +26,9 @@ public class MovimientoDAO implements IMovimientoDAO {
         String sql = "INSERT INTO movimiento (fecha, tipo, cantidad, producto_id) VALUES (?,?,?,?)";
 
         // [DAT-05] Replace Type Code with Class: persiste y evalúa el tipo usando TipoMovimiento
+        // [DAT-06] Replace Data Value with Object: persiste la fecha desde FechaMovimiento
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, m.getFecha());
+            ps.setString(1, m.getFecha() != null ? m.getFecha().getValor() : null);
             ps.setString(2, m.getTipo() != null ? m.getTipo().name() : null);
             ps.setInt(3, m.getCantidad());
             ps.setInt(4, m.getProductoId());
