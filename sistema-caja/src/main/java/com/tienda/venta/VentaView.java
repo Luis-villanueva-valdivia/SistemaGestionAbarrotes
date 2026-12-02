@@ -13,7 +13,12 @@ import com.tienda.producto.ProductoModel;
 public class VentaView {
 
     // [MOV-01] Move Method: el subtotal de cada renglón se pide a ProductoModel
-    // Muestra un ticket/venta completa
+    /**
+     * Muestra en consola una venta completa como ticket: ID, fecha, cliente,
+     * cada producto con su cantidad, precio y subtotal, y el total guardado.
+     *
+     * @param v venta a mostrar; si es {@code null} se imprime "Venta no encontrada."
+     */
     public void mostrarVenta(VentaModel v) {
         if (v == null) {
             System.out.println("Venta no encontrada.");

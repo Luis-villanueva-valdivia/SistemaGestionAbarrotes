@@ -81,7 +81,13 @@ public class VentaController {
     }
 
     // [MOV-01] Move Method: el subtotal de cada renglón se pide a ProductoModel
-    // Generar ticket
+    /**
+     * Imprime en consola el ticket de una venta: el cliente, cada producto con
+     * su cantidad y subtotal, el total y los datos del método de pago (monto
+     * recibido y cambio si es efectivo, o la tarjeta si es tarjeta).
+     *
+     * @param v venta a imprimir; no debe ser {@code null}
+     */
     public void generarTicket(VentaModel v) {
 
         System.out.println("===== TICKET =====");
