@@ -3,7 +3,6 @@ package com.tienda.inventario;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.tienda.producto.BuscarProductoService;
 import com.tienda.producto.IProductoDAO;
 import com.tienda.producto.ProductoModel;
 
@@ -113,9 +112,7 @@ public class MovimientoController {
 
     // ===================== BÚSQUEDA =====================
 
-    public BuscarProductoService getBuscador() {
-        return productoDAO.getBuscador();
-    }
+    // [MOV-10] Hide Delegate: se quita getBuscador(); el controlador ya no expone BuscarProductoService
 
     // [MOV-08] Move Method: la búsqueda por ID se pide a IProductoDAO.buscarPorId()
     /**
@@ -129,6 +126,7 @@ public class MovimientoController {
         return productoDAO.buscarPorId(id);
     }
 
+    // [MOV-10] Hide Delegate: la búsqueda se pide al DAO, que la delega en el buscador
     /**
      * Busca productos por código exacto.
      *
@@ -136,9 +134,10 @@ public class MovimientoController {
      * @return productos encontrados; lista vacía si no hay
      */
     public List<ProductoModel> buscarPorCodigo(String codigo) {
-        return productoDAO.getBuscador().buscarPorCodigo(codigo);
+        return productoDAO.buscarPorCodigo(codigo);
     }
 
+    // [MOV-10] Hide Delegate: la búsqueda se pide al DAO, que la delega en el buscador
     /**
      * Busca productos cuyo nombre contenga el texto.
      *
@@ -146,9 +145,10 @@ public class MovimientoController {
      * @return productos encontrados; lista vacía si no hay
      */
     public List<ProductoModel> buscarPorNombre(String nombre) {
-        return productoDAO.getBuscador().buscarPorNombre(nombre);
+        return productoDAO.buscarPorNombre(nombre);
     }
 
+    // [MOV-10] Hide Delegate: la búsqueda se pide al DAO, que la delega en el buscador
     /**
      * Busca productos cuya categoría contenga el texto.
      *
@@ -156,6 +156,6 @@ public class MovimientoController {
      * @return productos encontrados; lista vacía si no hay
      */
     public List<ProductoModel> buscarPorCategoria(String categoria) {
-        return productoDAO.getBuscador().buscarPorCategoria(categoria);
+        return productoDAO.buscarPorCategoria(categoria);
     }
 }

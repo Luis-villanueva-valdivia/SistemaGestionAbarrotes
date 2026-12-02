@@ -19,4 +19,37 @@ public interface IProductoDAO {
     default List<ProductoModel> buscarPorId(int id) {
         return getBuscador().buscarPorId(id);
     }
+
+    // [MOV-10] Hide Delegate: el DAO recibe la búsqueda y la delega en BuscarProductoService; quien llama ya no usa getBuscador()
+    /**
+     * Busca productos por código exacto. Delega en {@link BuscarProductoService#buscarPorCodigo(String)}.
+     *
+     * @param codigo código del producto
+     * @return productos encontrados; lista vacía si no hay
+     */
+    default List<ProductoModel> buscarPorCodigo(String codigo) {
+        return getBuscador().buscarPorCodigo(codigo);
+    }
+
+    // [MOV-10] Hide Delegate: el DAO recibe la búsqueda y la delega en BuscarProductoService; quien llama ya no usa getBuscador()
+    /**
+     * Busca productos cuyo nombre contenga el texto. Delega en {@link BuscarProductoService#buscarPorNombre(String)}.
+     *
+     * @param nombre texto parcial del nombre
+     * @return productos encontrados; lista vacía si no hay
+     */
+    default List<ProductoModel> buscarPorNombre(String nombre) {
+        return getBuscador().buscarPorNombre(nombre);
+    }
+
+    // [MOV-10] Hide Delegate: el DAO recibe la búsqueda y la delega en BuscarProductoService; quien llama ya no usa getBuscador()
+    /**
+     * Busca productos cuya categoría contenga el texto. Delega en {@link BuscarProductoService#buscarPorCategoria(String)}.
+     *
+     * @param categoria texto parcial de la categoría
+     * @return productos encontrados; lista vacía si no hay
+     */
+    default List<ProductoModel> buscarPorCategoria(String categoria) {
+        return getBuscador().buscarPorCategoria(categoria);
+    }
 }
