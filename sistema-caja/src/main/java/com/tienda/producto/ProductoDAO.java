@@ -29,11 +29,11 @@ public class ProductoDAO implements IProductoDAO {
             ps.setString(1, p.getNombre());
             ps.setDouble(2, p.getPrecio());
             ps.setInt(3, p.getCantidad());
-            ps.setString(4, p.getVencimiento());
+            ps.setString(4, p.getVencimiento() !=null ? p.getVencimiento().getFecha() : null);
             ps.setString(5, p.getDescripcion());
             ps.setString(6, p.getCategoria());
             ps.setString(7, p.getProveedor());
-            ps.setString(8, p.getCodigo());
+            ps.setString(8, p.getCodigo() != null ? p.getCodigo().getValor() : null);
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -56,11 +56,11 @@ public class ProductoDAO implements IProductoDAO {
             ps.setString(1, p.getNombre());
             ps.setDouble(2, p.getPrecio());
             ps.setInt(3, p.getCantidad());
-            ps.setString(4, p.getVencimiento());
+            ps.setString(4, p.getVencimiento() != null ? p.getVencimiento().getFecha() : null);
             ps.setString(5, p.getDescripcion());
             ps.setString(6, p.getCategoria());
             ps.setString(7, p.getProveedor());
-            ps.setString(8, p.getCodigo());
+            ps.setString(8, p.getCodigo() != null ? p.getCodigo().getValor() : null);
             ps.setInt(9, p.getId());
             ps.executeUpdate();
         } catch (SQLException e) {
@@ -113,11 +113,13 @@ public class ProductoDAO implements IProductoDAO {
         p.setNombre(rs.getString("nombre"));
         p.setPrecio(rs.getDouble("precio"));
         p.setCantidad(rs.getInt("cantidad"));
-        p.setVencimiento(rs.getString("vencimiento"));
+        String venc = rs.getString("vencimiento");
+        p.setVencimiento(venc != null ? new Vencimiento(venc) : null);
         p.setDescripcion(rs.getString("descripcion"));
         p.setCategoria(rs.getString("categoria"));
         p.setProveedor(rs.getString("proveedor"));
-        p.setCodigo(rs.getString("codigo"));
+        String cod = rs.getString("codigo");
+        p.setCodigo(cod != null ? new CodigoProducto(cod) : null);
         return p;
     }
 }

@@ -46,11 +46,13 @@ public class BuscarProductoService {
                     p.setNombre(rs.getString("nombre"));
                     p.setPrecio(rs.getDouble("precio"));
                     p.setCantidad(rs.getInt("cantidad"));
-                    p.setVencimiento(rs.getString("vencimiento"));
+                    String venc = (rs.getString("vencimiento"));
+                    p.setVencimiento(venc != null ? new Vencimiento (venc): null);
                     p.setDescripcion(rs.getString("descripcion"));
                     p.setCategoria(rs.getString("categoria"));
                     p.setProveedor(rs.getString("proveedor"));
-                    p.setCodigo(rs.getString("codigo"));
+                    String cod = rs.getString("codigo");
+                    p.setCodigo(cod != null ? new CodigoProducto(cod) : null);
                     lista.add(p);
                 }
             }
@@ -75,11 +77,13 @@ public class BuscarProductoService {
                     p.setNombre(rs.getString("nombre"));
                     p.setPrecio(rs.getDouble("precio"));
                     p.setCantidad(rs.getInt("cantidad"));
-                    p.setVencimiento(rs.getString("vencimiento"));
+                    String venc = rs.getString("vencimiento");
+                    p.setVencimiento(venc != null ? new Vencimiento(venc) : null);
                     p.setDescripcion(rs.getString("descripcion"));
                     p.setCategoria(rs.getString("categoria"));
                     p.setProveedor(rs.getString("proveedor"));
-                    p.setCodigo(rs.getString("codigo"));
+                    String cod = rs.getString("codigo");
+                    p.setCodigo(cod != null ? new CodigoProducto(cod) : null);
                     lista.add(p);
                 }
             }

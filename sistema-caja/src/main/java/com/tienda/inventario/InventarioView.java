@@ -3,6 +3,8 @@ package com.tienda.inventario;
 import java.util.List;
 import java.util.Scanner;
 
+import com.tienda.producto.CodigoProducto;
+import com.tienda.producto.Vencimiento;
 import com.tienda.producto.ProductoModel;
 
 public class InventarioView {
@@ -35,12 +37,12 @@ public class InventarioView {
         ProductoModel p = new ProductoModel();
         try {
             System.out.print("Nombre      : "); p.setNombre(scanner.nextLine().trim());
-            System.out.print("Código      : "); p.setCodigo(scanner.nextLine().trim());
+            System.out.print("Código      : "); p.setCodigo(new CodigoProducto(scanner.nextLine().trim()));
             System.out.print("Precio      : "); p.setPrecio(Double.parseDouble(scanner.nextLine().trim()));
             System.out.print("Cantidad    : "); p.setCantidad(Integer.parseInt(scanner.nextLine().trim()));
             System.out.print("Vencimiento (YYYY-MM-DD o vacío): ");
             String venc = scanner.nextLine().trim();
-            p.setVencimiento(venc.isEmpty() ? null : venc);
+            p.setVencimiento(venc.isEmpty() ? null : new Vencimiento(venc));
             System.out.print("Descripción : "); p.setDescripcion(scanner.nextLine().trim());
             System.out.print("Categoría   : "); p.setCategoria(scanner.nextLine().trim());
             System.out.print("Proveedor   : "); p.setProveedor(scanner.nextLine().trim());
