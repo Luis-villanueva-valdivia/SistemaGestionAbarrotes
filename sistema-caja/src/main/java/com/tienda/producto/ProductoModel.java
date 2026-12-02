@@ -1,6 +1,6 @@
 package com.tienda.producto;
 
-//[DAT-01] Replace Data Value whit Object: vencimiento y código ahora usan objetos dedicado
+// [DAT-01] Replace Data Value with Object: vencimiento y código ahora usan objetos dedicados
 public class ProductoModel {
     private int id;
     private String nombre;
@@ -18,11 +18,11 @@ public class ProductoModel {
     public double getPrecio() { return precio; }
     public int getCantidad() { return cantidad; }
 
-    //[DAT-01] Replace Data Value whit Object
+    // [DAT-01] Replace Data Value with Object
     /**
      * Obtiene el objeto de vencimiento del producto
      * 
-     * @return objeto {@Link Vencimiento} del producto
+     * @return objeto {@link Vencimiento} del producto
      */
     public Vencimiento getVencimiento() { return vencimiento; }
 
@@ -30,11 +30,11 @@ public class ProductoModel {
     public String getCategoria() { return categoria; }
     public String getProveedor() { return proveedor; }
 
-    //[DAT-01] Replace Data Value whit Object
+    // [DAT-01] Replace Data Value with Object
     /**
      * Obtiene el objeto de codigo del producto
      * 
-     * @return objeto {@Link CodigoProducto} del producto
+     * @return objeto {@link CodigoProducto} del producto
      */
     public CodigoProducto getCodigo() { return codigo; }
 
