@@ -63,16 +63,16 @@ public class VentaController {
         }
     }
 
-    // Calcular total de venta
+    // [MOV-02] Move Method: delega el total a VentaModel.calcularTotal()
+    /**
+     * Calcula el total de una venta sumando el subtotal de cada producto.
+     * Delega en {@link VentaModel#calcularTotal()}.
+     *
+     * @param v venta con sus productos; no debe ser {@code null}
+     * @return total de la venta, sin descuentos
+     */
     public double calcularTotal(VentaModel v) {
-
-        double total = 0;
-
-        for (ProductoModel p : v.getProductos()) {
-            total += p.getPrecio() * p.getCantidad();
-        }
-
-        return total;
+        return v.calcularTotal();
     }
 
     // Aplicar descuento
@@ -80,7 +80,14 @@ public class VentaController {
         return total - (total * descuento / 100);
     }
 
-    // Generar ticket
+    // [MOV-01] Move Method: el subtotal de cada renglón se pide a ProductoModel
+    /**
+     * Imprime en consola el ticket de una venta: el cliente, cada producto con
+     * su cantidad y subtotal, el total y los datos del método de pago (monto
+     * recibido y cambio si es efectivo, o la tarjeta si es tarjeta).
+     *
+     * @param v venta a imprimir; no debe ser {@code null}
+     */
     public void generarTicket(VentaModel v) {
 
         System.out.println("===== TICKET =====");
@@ -90,7 +97,7 @@ public class VentaController {
             System.out.println(
                     p.getNombre() +
                             " x" + p.getCantidad() +
-                            " = $" + String.format("%.2f", p.getPrecio() * p.getCantidad())
+                            " = $" + String.format("%.2f", p.calcularSubtotal())
             );
         }
 
@@ -122,6 +129,7 @@ public class VentaController {
     }
 
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): la validación del carrito sale de JavaFXApp
+    // [MOV-09] Move Method: la copia del artículo se pide a ProductoModel.copiarConCantidad()
     /**
      * Revisa que el producto exista, que la cantidad sea mayor que cero y que
      * alcance el stock, y arma el artículo que se agrega al carrito.
@@ -145,25 +153,20 @@ public class VentaController {
         if (cantidad > producto.getCantidad()) {
             throw new VentaException("Stock insuficiente. Disponible: " + producto.getCantidad());
         }
-        ProductoModel item = new ProductoModel();
-        item.setId(producto.getId());
-        item.setNombre(producto.getNombre());
-        item.setPrecio(producto.getPrecio());
-        item.setCantidad(cantidad);
-        item.setCodigo(producto.getCodigo());
-        item.setCategoria(producto.getCategoria());
-        return item;
+        return producto.copiarConCantidad(cantidad);
     }
 
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): el subtotal ya no se calcula en la tabla del carrito
+    // [MOV-01] Move Method: delega el subtotal a ProductoModel.calcularSubtotal()
     /**
      * Calcula el subtotal de un artículo: precio por cantidad.
+     * Delega en {@link ProductoModel#calcularSubtotal()}.
      *
      * @param item artículo del carrito
      * @return precio unitario por cantidad
      */
     public double calcularSubtotal(ProductoModel item) {
-        return item.getPrecio() * item.getCantidad();
+        return item.calcularSubtotal();
     }
 
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): el subtotal del carrito ya no se calcula en las vistas

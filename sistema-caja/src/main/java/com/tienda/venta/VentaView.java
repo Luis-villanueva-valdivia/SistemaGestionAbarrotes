@@ -12,7 +12,13 @@ import com.tienda.producto.ProductoModel;
 
 public class VentaView {
 
-    // Muestra un ticket/venta completa
+    // [MOV-01] Move Method: el subtotal de cada renglón se pide a ProductoModel
+    /**
+     * Muestra en consola una venta completa como ticket: ID, fecha, cliente,
+     * cada producto con su cantidad, precio y subtotal, y el total guardado.
+     *
+     * @param v venta a mostrar; si es {@code null} se imprime "Venta no encontrada."
+     */
     public void mostrarVenta(VentaModel v) {
         if (v == null) {
             System.out.println("Venta no encontrada.");
@@ -25,13 +31,14 @@ public class VentaView {
         System.out.println("Productos:");
         for (ProductoModel p : v.getProductos()) {
             System.out.printf(" - %s x%d  @ $%.2f  = $%.2f%n",
-                    p.getNombre(), p.getCantidad(), p.getPrecio(), p.getPrecio() * p.getCantidad());
+                    p.getNombre(), p.getCantidad(), p.getPrecio(), p.calcularSubtotal());
         }
         System.out.printf("Total: $%.2f%n", v.getTotal());
         System.out.println("==================");
     }
 
     // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): la vista ya no crea ProductoDAO ni ClienteDAO; busca y suma con VentaController
+    // [MOV-09] Move Method: la copia del producto para la venta se pide a ProductoModel.copiarConCantidad()
     /**
      * Pide en consola los datos de una venta: el teléfono del cliente, los
      * productos con su cantidad y el método de pago.
@@ -83,11 +90,7 @@ public class VentaView {
             try { qty = Integer.parseInt(scanner.nextLine().trim()); } catch (NumberFormatException e) {
                 System.out.println("Cantidad inválida."); continue;
             }
-            ProductoModel copia = new ProductoModel();
-            copia.setId(encontrado.getId());
-            copia.setNombre(encontrado.getNombre());
-            copia.setPrecio(encontrado.getPrecio());
-            copia.setCantidad(qty);
+            ProductoModel copia = encontrado.copiarConCantidad(qty);
             seleccion.add(copia);
         }
 
