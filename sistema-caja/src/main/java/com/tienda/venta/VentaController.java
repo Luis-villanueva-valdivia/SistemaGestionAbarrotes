@@ -63,13 +63,14 @@ public class VentaController {
         }
     }
 
+    // [MOV-01] Move Method: el subtotal de cada producto se pide a ProductoModel
     // Calcular total de venta
     public double calcularTotal(VentaModel v) {
 
         double total = 0;
 
         for (ProductoModel p : v.getProductos()) {
-            total += p.getPrecio() * p.getCantidad();
+            total += p.calcularSubtotal();
         }
 
         return total;
@@ -80,6 +81,7 @@ public class VentaController {
         return total - (total * descuento / 100);
     }
 
+    // [MOV-01] Move Method: el subtotal de cada renglón se pide a ProductoModel
     // Generar ticket
     public void generarTicket(VentaModel v) {
 
@@ -90,7 +92,7 @@ public class VentaController {
             System.out.println(
                     p.getNombre() +
                             " x" + p.getCantidad() +
-                            " = $" + String.format("%.2f", p.getPrecio() * p.getCantidad())
+                            " = $" + String.format("%.2f", p.calcularSubtotal())
             );
         }
 
@@ -156,14 +158,16 @@ public class VentaController {
     }
 
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): el subtotal ya no se calcula en la tabla del carrito
+    // [MOV-01] Move Method: delega el subtotal a ProductoModel.calcularSubtotal()
     /**
      * Calcula el subtotal de un artículo: precio por cantidad.
+     * Delega en {@link ProductoModel#calcularSubtotal()}.
      *
      * @param item artículo del carrito
      * @return precio unitario por cantidad
      */
     public double calcularSubtotal(ProductoModel item) {
-        return item.getPrecio() * item.getCantidad();
+        return item.calcularSubtotal();
     }
 
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): el subtotal del carrito ya no se calcula en las vistas

@@ -12,6 +12,7 @@ import com.tienda.producto.ProductoModel;
 
 public class VentaView {
 
+    // [MOV-01] Move Method: el subtotal de cada renglón se pide a ProductoModel
     // Muestra un ticket/venta completa
     public void mostrarVenta(VentaModel v) {
         if (v == null) {
@@ -25,7 +26,7 @@ public class VentaView {
         System.out.println("Productos:");
         for (ProductoModel p : v.getProductos()) {
             System.out.printf(" - %s x%d  @ $%.2f  = $%.2f%n",
-                    p.getNombre(), p.getCantidad(), p.getPrecio(), p.getPrecio() * p.getCantidad());
+                    p.getNombre(), p.getCantidad(), p.getPrecio(), p.calcularSubtotal());
         }
         System.out.printf("Total: $%.2f%n", v.getTotal());
         System.out.println("==================");

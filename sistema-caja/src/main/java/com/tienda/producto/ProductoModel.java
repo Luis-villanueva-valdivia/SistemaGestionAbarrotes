@@ -38,4 +38,14 @@ public class ProductoModel {
             this.cantidad--;
         }
     }
+
+    // [MOV-01] Move Method: el subtotal se calcula en el producto, que es quien tiene el precio y la cantidad
+    /**
+     * Calcula el subtotal del producto: su precio unitario por la cantidad.
+     *
+     * @return precio por cantidad
+     */
+    public double calcularSubtotal() {
+        return precio * cantidad;
+    }
 }

@@ -65,6 +65,7 @@ public class VentaDAO implements IVentaDAO {
         }
     }
 
+    // [MOV-01] Move Method: el subtotal de cada producto se pide a ProductoModel
     @Override
     public void registrarVenta(VentaModel v) {
         if (conn == null) {
@@ -75,7 +76,7 @@ public class VentaDAO implements IVentaDAO {
         // Recalcular total desde los items para evitar inconsistencias
         double totalCalc = 0.0;
         for (ProductoModel p : v.getProductos()) {
-            totalCalc += p.getPrecio() * p.getCantidad();
+            totalCalc += p.calcularSubtotal();
         }
         v.setTotal(totalCalc);
 
