@@ -32,8 +32,9 @@ public class JavaFXApp extends Application {
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): reportes usa ReporteController, no ReporteDAO
     private final ReporteController reporteController = new ReporteController();
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): ventas usa VentaController y ClienteController, no ProductoDAO ni ClienteDAO
+    // [LLA-11] Agregar parámetro (Add Parameter): VentaController recibe el MovimientoDAO
     private final VentaController ventaController =
-            new VentaController(new VentaDAO(), new ProductoDAO(), new ClienteController(new ClienteDAO()));
+            new VentaController(new VentaDAO(), new ProductoDAO(), new ClienteController(new ClienteDAO()), new MovimientoDAO());
     private final MovimientoController movimientoController = new MovimientoController(productoDAO, new MovimientoDAO());
 
     @Override
