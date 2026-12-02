@@ -112,8 +112,6 @@ public class MovimientoController {
 
     // ===================== BÚSQUEDA =====================
 
-    // [MOV-10] Hide Delegate: se quita getBuscador(); el controlador ya no expone BuscarProductoService
-
     // [MOV-08] Move Method: la búsqueda por ID se pide a IProductoDAO.buscarPorId()
     /**
      * Busca productos por ID.
