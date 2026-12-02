@@ -115,6 +115,7 @@ public class VentaController {
     }
 
     // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): la consola ya no crea su propio ProductoDAO para buscar
+    // [MOV-08] Move Method: la búsqueda por ID se pide a IProductoDAO.buscarPorId()
     /**
      * Busca un producto del inventario por su ID.
      *
@@ -122,10 +123,8 @@ public class VentaController {
      * @return el producto, o {@code null} si no existe
      */
     public ProductoModel buscarProducto(int productoId) {
-        return productoDAO.listarTodos().stream()
-                .filter(p -> p.getId() == productoId)
-                .findFirst()
-                .orElse(null);
+        List<ProductoModel> encontrados = productoDAO.buscarPorId(productoId);
+        return encontrados.isEmpty() ? null : encontrados.get(0);
     }
 
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): la validación del carrito sale de JavaFXApp
