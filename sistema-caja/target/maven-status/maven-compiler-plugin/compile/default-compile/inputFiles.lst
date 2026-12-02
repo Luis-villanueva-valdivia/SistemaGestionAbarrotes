@@ -1,42 +1,35 @@
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\App.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\cliente\ClienteController.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\cliente\ClienteDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\cliente\ClienteModel.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\cliente\ClienteView.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\cliente\IClienteDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\inventario\IMovimientoDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\inventario\InventarioView.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\inventario\MovimientoController.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\inventario\MovimientoDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\inventario\MovimientoInventarioModel.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\metodoPago\IMetodoPago.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\metodoPago\PagoEfectivo.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\metodoPago\PagoTarjeta.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\producto\BuscarProductoService.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\producto\IProductoDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\producto\ProductoDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\producto\ProductoModel.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\promocion\IPromocionDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\promocion\PromocionController.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\promocion\PromocionDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\promocion\PromocionModel.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\promocion\PromocionView.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\reporte\ReporteController.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\reporte\ReporteDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\reporte\ReporteModel.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\reporte\ReporteView.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\ui\ClientesPane.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\ui\InventarioPane.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\ui\JavaFXApp.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\ui\MainView.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\ui\PromocionesPane.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\ui\ReportesPane.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\ui\TablaUtil.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\ui\VentasPane.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\util\ConexionDB.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\venta\IVentaDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\venta\VentaController.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\venta\VentaDAO.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\venta\VentaException.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\venta\VentaModel.java
-C:\Users\paola\OneDrive\Documents\5toSEMESTRE\CONSTRUCCION_SOFTWARE\Proyecto Final\Sistema\sistema-caja\src\main\java\com\tienda\venta\VentaView.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\App.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\cliente\ClienteController.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\cliente\ClienteDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\cliente\ClienteModel.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\cliente\ClienteView.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\cliente\IClienteDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\inventario\IMovimientoDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\inventario\InventarioView.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\inventario\MovimientoController.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\inventario\MovimientoDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\inventario\MovimientoInventarioModel.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\metodoPago\IMetodoPago.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\metodoPago\PagoEfectivo.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\metodoPago\PagoTarjeta.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\producto\BuscarProductoService.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\producto\IProductoDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\producto\ProductoDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\producto\ProductoModel.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\promocion\IPromocionDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\promocion\PromocionController.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\promocion\PromocionDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\promocion\PromocionModel.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\promocion\PromocionView.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\reporte\ReporteController.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\reporte\ReporteDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\reporte\ReporteModel.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\reporte\ReporteView.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\ui\JavaFXApp.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\ui\MainView.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\util\ConexionDB.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\venta\IVentaDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\venta\VentaController.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\venta\VentaDAO.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\venta\VentaModel.java
+C:\Users\diera\Documents\FMAT\4to semestre\Diseño de software\SistemaGestionAbarrotes\sistema-caja\src\main\java\com\tienda\venta\VentaView.java
