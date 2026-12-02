@@ -22,7 +22,7 @@ public class ProductoModel {
     /**
      * Obtiene el objeto de vencimiento del producto
      * 
-     * @return objeto {} del producto
+     * @return objeto {@Link Vencimiento} del producto
      */
     public Vencimiento getVencimiento() { return vencimiento; }
 
@@ -34,7 +34,7 @@ public class ProductoModel {
     /**
      * Obtiene el objeto de codigo del producto
      * 
-     * @return objeto {} del producto
+     * @return objeto {@Link CodigoProducto} del producto
      */
     public CodigoProducto getCodigo() { return codigo; }
 
