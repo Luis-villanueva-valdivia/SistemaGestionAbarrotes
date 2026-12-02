@@ -49,11 +49,10 @@ public class MovimientoController {
      * @return el producto, o {@code null} si no existe
      */
 // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): sale de las vistas la búsqueda con listarTodos().stream().filter
+    // [MOV-08] Move Method: la búsqueda por ID se pide a IProductoDAO.buscarPorId()
     public ProductoModel buscarProductoPorId(int id) {
-        return productoDAO.listarTodos().stream()
-                .filter(x -> x.getId() == id)
-                .findFirst()
-                .orElse(null);
+        List<ProductoModel> encontrados = productoDAO.buscarPorId(id);
+        return encontrados.isEmpty() ? null : encontrados.get(0);
     }
 
     // ===================== STOCK =====================
@@ -118,6 +117,7 @@ public class MovimientoController {
         return productoDAO.getBuscador();
     }
 
+    // [MOV-08] Move Method: la búsqueda por ID se pide a IProductoDAO.buscarPorId()
     /**
      * Busca productos por ID.
      *
@@ -126,7 +126,7 @@ public class MovimientoController {
      */
 // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): las vistas ya no usan BuscarProductoService directamente
     public List<ProductoModel> buscarPorId(int id) {
-        return productoDAO.getBuscador().buscarPorId(id);
+        return productoDAO.buscarPorId(id);
     }
 
     /**
