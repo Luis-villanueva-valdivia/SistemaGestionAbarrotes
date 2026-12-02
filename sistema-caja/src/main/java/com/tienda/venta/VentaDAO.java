@@ -65,6 +65,7 @@ public class VentaDAO implements IVentaDAO {
         }
     }
 
+    // [MOV-02] Move Method: el total se pide a VentaModel.calcularTotal()
     @Override
     public void registrarVenta(VentaModel v) {
         if (conn == null) {
@@ -73,11 +74,7 @@ public class VentaDAO implements IVentaDAO {
         }
 
         // Recalcular total desde los items para evitar inconsistencias
-        double totalCalc = 0.0;
-        for (ProductoModel p : v.getProductos()) {
-            totalCalc += p.getPrecio() * p.getCantidad();
-        }
-        v.setTotal(totalCalc);
+        v.setTotal(v.calcularTotal());
 
         String insVenta = "INSERT INTO venta (fecha, total, cliente_id, metodo_pago, numero_tarjeta) VALUES (?,?,?,?,?)";
         String insItem = "INSERT INTO venta_item (venta_id, producto_id, cantidad, precio_unitario, descuento) VALUES (?,?,?,?,?)";
