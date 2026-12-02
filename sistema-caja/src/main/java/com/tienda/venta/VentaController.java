@@ -123,6 +123,7 @@ public class VentaController {
     }
 
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): la validación del carrito sale de JavaFXApp
+    // [MOV-09] Move Method: la copia del artículo se pide a ProductoModel.copiarConCantidad()
     /**
      * Revisa que el producto exista, que la cantidad sea mayor que cero y que
      * alcance el stock, y arma el artículo que se agrega al carrito.
@@ -146,14 +147,7 @@ public class VentaController {
         if (cantidad > producto.getCantidad()) {
             throw new VentaException("Stock insuficiente. Disponible: " + producto.getCantidad());
         }
-        ProductoModel item = new ProductoModel();
-        item.setId(producto.getId());
-        item.setNombre(producto.getNombre());
-        item.setPrecio(producto.getPrecio());
-        item.setCantidad(cantidad);
-        item.setCodigo(producto.getCodigo());
-        item.setCategoria(producto.getCategoria());
-        return item;
+        return producto.copiarConCantidad(cantidad);
     }
 
     // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): el subtotal ya no se calcula en la tabla del carrito

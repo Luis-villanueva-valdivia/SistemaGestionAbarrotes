@@ -33,6 +33,7 @@ public class VentaView {
     }
 
     // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): la vista ya no crea ProductoDAO ni ClienteDAO; busca y suma con VentaController
+    // [MOV-09] Move Method: la copia del producto para la venta se pide a ProductoModel.copiarConCantidad()
     /**
      * Pide en consola los datos de una venta: el teléfono del cliente, los
      * productos con su cantidad y el método de pago.
@@ -84,11 +85,7 @@ public class VentaView {
             try { qty = Integer.parseInt(scanner.nextLine().trim()); } catch (NumberFormatException e) {
                 System.out.println("Cantidad inválida."); continue;
             }
-            ProductoModel copia = new ProductoModel();
-            copia.setId(encontrado.getId());
-            copia.setNombre(encontrado.getNombre());
-            copia.setPrecio(encontrado.getPrecio());
-            copia.setCantidad(qty);
+            ProductoModel copia = encontrado.copiarConCantidad(qty);
             seleccion.add(copia);
         }
 
