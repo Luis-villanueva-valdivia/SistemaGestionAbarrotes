@@ -24,17 +24,19 @@ public class MovimientoDAO implements IMovimientoDAO {
             return;
         }
         String sql = "INSERT INTO movimiento (fecha, tipo, cantidad, producto_id) VALUES (?,?,?,?)";
+
+        // [DAT-05] Replace Type Code with Class: persiste y evalúa el tipo usando TipoMovimiento
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, m.getFecha());
-            ps.setString(2, m.getTipo());
+            ps.setString(2, m.getTipo() != null ? m.getTipo().name() : null);
             ps.setInt(3, m.getCantidad());
             ps.setInt(4, m.getProductoId());
             ps.executeUpdate();
             // Ajustar stock del producto según el tipo de movimiento
             int delta;
-            if ("SALIDA".equalsIgnoreCase(m.getTipo())) {
+            if (TipoMovimiento.SALIDA == m.getTipo()) {
                 delta = -Math.abs(m.getCantidad());
-            } else if ("ENTRADA".equalsIgnoreCase(m.getTipo())) {
+            } else if (TipoMovimiento.ENTRADA == m.getTipo()) {
                 delta = Math.abs(m.getCantidad());
             } else {
                 // AJUSTE u otros: usar la cantidad tal cual (permite negativo)
