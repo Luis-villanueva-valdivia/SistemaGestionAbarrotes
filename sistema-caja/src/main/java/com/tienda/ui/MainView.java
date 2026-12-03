@@ -107,7 +107,7 @@ public class MainView {
     }
 
     // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): el menú usa MovimientoController en lugar de ProductoDAO y MovimientoDAO
-
+    // [CON-03] Replace Nested Conditional with Guard Clauses (caso "3" de menuInventario)
     private void menuInventario() {
         System.out.println("\n--- Inventario ---");
         System.out.println("1) Listar productos");
@@ -130,20 +130,28 @@ public class MainView {
             }
             case "3" -> {
                 int id = inventarioView.pedirIdProducto(scanner);
-                if (id > 0) {
-                    ProductoModel encontrado = movimientoController.buscarProductoPorId(id);
-                    if (encontrado == null) {
-                        System.out.println("Producto no encontrado.");
-                    } else {
-                        System.out.println("Ingrese nuevos datos (dejar vacío para mantener valor actual):");
-                        ProductoModel nuevo = inventarioView.pedirDatosProducto(scanner);
-                        if (nuevo != null) {
-                            nuevo.setId(id);
-                            movimientoController.actualizarProducto(nuevo);
-                            System.out.println("Producto actualizado.");
-                        }
-                    }
+
+                if (id <= 0) {
+                    return;
                 }
+
+                ProductoModel encontrado = movimientoController.buscarProductoPorId(id);
+
+                if (encontrado == null) {
+                    System.out.println("Producto no encontrado.");
+                    return;
+                }
+
+                System.out.println("Ingrese nuevos datos (dejar vacío para mantener valor actual):");
+                ProductoModel nuevo = inventarioView.pedirDatosProducto(scanner);
+
+                if (nuevo == null) {
+                    return;
+                }
+
+                nuevo.setId(id);
+                movimientoController.actualizarProducto(nuevo);
+                System.out.println("Producto actualizado.");
             }
             case "4" -> {
                 int idDel = inventarioView.pedirIdProducto(scanner);
