@@ -45,7 +45,7 @@ Según `Docs/convenciones.md` §11.3, cada integrante ejecuta los casos del mód
 | Cliente 1 | Nombre `Cliente CN`, dirección `Calle 1`, teléfono `9990000001`, email `cn@test.com` |
 | Teléfono nuevo | `9990000002` (no registrado antes de CN-06-G6) |
 
-ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
+ID que asignó el sistema en esta ejecución: A = 9 · B = 12 · `CN-003` = 10 · `Promo CN` = 4 · `Promo rango` = 5 · `Promo Consola CN` = 6
 
 ---
 
@@ -61,7 +61,8 @@ ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
 | CN-01-G4 | G | Editar A: precio `27` | La tabla muestra precio 27. El formulario no permite cambiar la cantidad | La tabla muestra el precio 27. El formulario no permite cambiar la cantidad | OK | J |
 | CN-01-C1 | C | Inventario > Agregar con los datos de B | Confirmación. Al listar aparece B con vencimiento. La descripción se guarda, pero no se muestra | Aparece `Frijol CN` (ID 12) con su vencimiento | OK | J |
 | CN-01-C2 | C | Agregar producto con precio `abc` | La operación se cancela. No se crea el producto | La operación se cancela por el precio inválido. No se crea el producto | OK | J |
-| CN-01-C3 | C | Editar B: cantidad `8` | Al listar, B tiene cantidad 8 | Capturando todos los datos, B queda con cantidad 8. Si se deja un campo vacío, la edición se cancela («Entrada numérica inválida»): ver B-14 | OK | J |
+| CN-01-C3 | C | Editar B: cantidad `8`, capturando todos los campos | Al listar, B tiene cantidad 8 | Al listar, B tiene cantidad 8 | OK | J |
+| CN-01-C4 | C | Editar B dejando vacío un campo que no se quiere cambiar | Se conserva el valor actual del campo, como indica la propia consola («dejar vacío para mantener valor actual») | La edición se cancela con «Entrada numérica inválida» | B-14 | J |
 
 ## RF-02 · Actualizar existencias
 
@@ -89,7 +90,7 @@ ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
 
 | ID | Int. | Entrada | Esperado | Obtenido | Estado | Ejecutó |
 | --- | --- | --- | --- | --- | --- | --- |
-| CN-04-G/C | G y C | Revisar menús y pestañas | No aplica: ninguna interfaz ofrece alertas de existencias (ERS RF-04) | Ninguna interfaz tiene opción de alertas de existencias. No aparece ninguna alerta con productos en 0 | OK | J |
+| CN-04-G/C | G y C | Revisar menús y pestañas | No aplica: ninguna interfaz ofrece alertas de existencias (ERS RF-04) | Ninguna interfaz tiene opción de alertas de existencias. No aparece ninguna alerta con productos en 0 | No aplica | J |
 
 ## RF-05 · Historial de movimientos
 
@@ -97,7 +98,7 @@ ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
 
 | ID | Int. | Entrada | Esperado | Obtenido | Estado | Ejecutó |
 | --- | --- | --- | --- | --- | --- | --- |
-| CN-05-G/C | G y C | Revisar menús y pestañas | No aplica: ninguna interfaz muestra el historial de movimientos (ERS RF-05) | Ninguna interfaz tiene opción para mostrar el historial de movimientos | OK | J |
+| CN-05-G/C | G y C | Revisar menús y pestañas | No aplica: ninguna interfaz muestra el historial de movimientos (ERS RF-05) | Ninguna interfaz tiene opción para mostrar el historial de movimientos | No aplica | J |
 
 ## RF-06 · Registrar venta
 
@@ -111,7 +112,8 @@ ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
 | CN-06-G5 | G | A × `1`, Tarjeta, número vacío | No se registra: falta el número de tarjeta | No se registra la venta por falta del número de tarjeta | OK | J |
 | CN-06-G6 | G | A × `1`, Tarjeta, número `1234`, teléfono `9990000002` | Venta registrada. En Clientes aparece un cliente nuevo con teléfono `9990000002` | Venta registrada. En Clientes aparece un cliente nuevo con teléfono `9990000002` | OK | J |
 | CN-06-C1 | C | B × `2`, Efectivo, monto `100` | Venta registrada. Total 60.00. Cambio 40.00 | Venta registrada (ID 22). Total 60.00. Cambio 40.00 | OK | J |
-| CN-06-C2 | C | B × `1`, Efectivo, monto `10` | No se registra: el monto no cubre el total | Muestra «Efectivo insuficiente» y vuelve a pedir el monto, sin opción de cancelar. Se cerró con Ctrl+C. La venta no se registró: ver B-15 | OK | J |
+| CN-06-C2 | C | B × `1`, Efectivo, monto `10` | No se registra: el monto no cubre el total | Muestra «Efectivo insuficiente». La venta no se registra | OK | J |
+| CN-06-C3 | C | Después de CN-06-C2, intentar cancelar la venta | Se puede cancelar o corregir sin cerrar el programa (RNF-02) | Vuelve a pedir el monto sin opción de cancelar. Solo se sale con Ctrl+C, que cierra el programa | B-15 | J |
 | CN-06-C4 | C | B × `1`, Efectivo, monto `50`, teléfono `9990000002` (registrado en CN-06-G6) | Venta registrada **sin cliente asociado** (ver CN-10-C1) | Venta registrada (ID 23). Total 30.00. Cambio 20.00. El ticket muestra «Cliente 9990000002», pero la venta no queda ligada al cliente en la base de datos. Es el comportamiento de `v1.0-original` (ERS RF-06) | OK | J |
 
 ## RF-07 · Calcular total
@@ -147,7 +149,7 @@ ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
 
 | ID | Int. | Entrada | Esperado | Obtenido | Estado | Ejecutó |
 | --- | --- | --- | --- | --- | --- | --- |
-| CN-10-G1 | G | Revisar pestaña Ventas | No aplica: la interfaz gráfica no tiene historial | La pestaña Ventas no tiene historial | OK | J |
+| CN-10-G1 | G | Revisar pestaña Ventas | No aplica: la interfaz gráfica no tiene historial | La pestaña Ventas no tiene historial | No aplica | J |
 | CN-10-C1 | C | Ventas > Listar ventas | Lista con ID, fecha, cliente y total de las ventas de esta sesión, sin productos. La venta de CN-06-C4 sin cliente. La de CN-07-G2 con total 54.00 | Lista las ventas con ID, fecha, cliente y total, sin productos, como se esperaba | OK | J |
 
 ## RF-11 · Buscar productos
@@ -179,7 +181,7 @@ ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
 
 | ID | Int. | Entrada | Esperado | Obtenido | Estado | Ejecutó |
 | --- | --- | --- | --- | --- | --- | --- |
-| CN-13-G/C | G y C | Revisar menús y pestañas | No aplica: ninguna interfaz muestra el historial de compras de un cliente (ERS RF-13) | Ninguna interfaz muestra el historial de compras de un cliente | OK | J |
+| CN-13-G/C | G y C | Revisar menús y pestañas | No aplica: ninguna interfaz muestra el historial de compras de un cliente (ERS RF-13) | Ninguna interfaz muestra el historial de compras de un cliente | No aplica | J |
 
 ## RF-14 · Clientes frecuentes
 
@@ -197,12 +199,12 @@ ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
 | ID | Int. | Entrada | Esperado | Obtenido | Estado | Ejecutó |
 | --- | --- | --- | --- | --- | --- | --- |
 | CN-15-G1 | G | Agregar promoción `Promo CN`, `10` | Aparece en la tabla con 10 % | Aparece en la tabla con 10 % | OK | J |
-| CN-15-G3 | G | Agregar promoción `Promo rango`, `150` | Se guarda (no hay validación de rango) | Sí se guarda la promoción | OK | J |
-| CN-15-G4 | G | Editar `Promo CN`: `15` | La tabla muestra 15 % | La tabla muestra 15 % | OK | J |
-| CN-15-G5 | G | Eliminar `Promo rango` | Desaparece de la tabla | La promoción desaparece de la tabla | OK | J |
+| CN-15-G3 | G | Agregar promoción `Promo rango`, `150` | Se guarda (no hay validación de rango) | Sí se guarda la promoción. Es el comportamiento ya registrado como B-13 (#57) | OK | J |
+| CN-15-G4 | G | Editar la promoción con ID `4` (`Promo CN`): descripción `Promo CN`, porcentaje `15` | La tabla muestra 15 % | La tabla muestra 15 % | OK | J |
+| CN-15-G5 | G | Eliminar la promoción con ID `5` (`Promo rango`) | Desaparece de la tabla | La promoción desaparece de la tabla | OK | J |
 | CN-15-C1 | C | Agregar `Promo Consola CN`, `20` | Confirmación. Aparece al listar | Confirmación. Aparece al listar | OK | J |
-| CN-15-C3 | C | Editar `Promo Consola CN`: `25` | Al listar muestra 25 | Al listar muestra 25 | OK | J |
-| CN-15-C4 | C | Eliminar `Promo Consola CN` | Ya no aparece al listar | Ya no aparece al listar | OK | J |
+| CN-15-C3 | C | Editar la promoción con ID `6` (`Promo Consola CN`): descripción `Promo Consola CN`, porcentaje `25` | Al listar muestra 25 | Al listar muestra 25 | OK | J |
+| CN-15-C4 | C | Eliminar la promoción con ID `6` (`Promo Consola CN`) | Ya no aparece al listar | Ya no aparece al listar | OK | J |
 
 ## RF-16 · Reporte de ventas por periodo
 
@@ -241,24 +243,27 @@ ID que asignó el sistema en esta ejecución: B = 12 · `CN-003` = 10
 
 | RF | Casos G | Casos C | Fallos |
 | --- | --- | --- | --- |
-| RF-01 | 4 | 3 | B-14 |
-| RF-02 | 3 | 1 | |
-| RF-03 | 1 | 1 | |
-| RF-04 | No aplica | No aplica | |
-| RF-05 | No aplica | No aplica | |
-| RF-06 | 5 | 3 | B-15 |
-| RF-07 | 1 | 1 | |
-| RF-08 | 1 | 1 | |
-| RF-09 | 1 | 1 | |
-| RF-10 | No aplica | 1 | |
-| RF-11 | 2 | 2 | |
-| RF-12 | 3 | 2 | |
-| RF-13 | No aplica | No aplica | |
-| RF-14 | 1 | 1 | |
-| RF-15 | 4 | 3 | |
-| RF-16 | 2 | 2 | |
-| RF-17 | 1 | 1 | |
-| RF-18 | 2 | 2 | |
+| RF-01 | 4 | 4 | B-14 |
+| RF-02 | 3 | 1 |  |
+| RF-03 | 1 | 1 |  |
+| RF-04 | No aplica | No aplica |  |
+| RF-05 | No aplica | No aplica |  |
+| RF-06 | 5 | 4 | B-15 |
+| RF-07 | 1 | 1 |  |
+| RF-08 | 1 | 1 |  |
+| RF-09 | 1 | 1 |  |
+| RF-10 | No aplica | 1 |  |
+| RF-11 | 2 | 2 |  |
+| RF-12 | 3 | 2 |  |
+| RF-13 | No aplica | No aplica |  |
+| RF-14 | 1 | 1 |  |
+| RF-15 | 4 | 3 | B-13 (previo) |
+| RF-16 | 2 | 2 |  |
+| RF-17 | 1 | 1 |  |
+| RF-18 | 2 | 2 |  |
+| **Total** | **31** | **27** | **2** |
+
+**62 casos:** 56 `OK`, 2 con fallo (`B-XX`) y 4 *No aplica*.
 
 ## Fallos registrados
 
@@ -266,5 +271,11 @@ Se registran como issue y no se corrigen aquí.
 
 | B-XX | Caso | Descripción | Issue |
 | --- | --- | --- | --- |
-| B-14 | CN-01-C3 | Al editar un producto en consola, dejar un campo vacío no mantiene el valor actual: la edición se cancela con «Entrada numérica inválida» | #110 |
-| B-15 | CN-06-C2 | Con efectivo insuficiente, la consola vuelve a pedir el monto sin opción de cancelar; solo se sale con Ctrl+C. La venta no se registra | #111 |
+| B-14 | CN-01-C4 | Al editar un producto en consola, dejar un campo vacío no conserva el valor actual: la edición se cancela con «Entrada numérica inválida» | #131 |
+| B-15 | CN-06-C3 | Con efectivo insuficiente, la consola vuelve a pedir el monto sin opción de cancelar; solo se sale con Ctrl+C, que cierra el programa | #132 |
+
+Fallos ya registrados antes de esta entrega que se confirman aquí:
+
+| B-XX | Caso | Descripción | Issue |
+| --- | --- | --- | --- |
+| B-13 | CN-15-G3 | No hay validación del rango del porcentaje de una promoción: se guarda 150 % | #57 |
