@@ -1,6 +1,7 @@
 package com.tienda.ui;
 
 import com.tienda.inventario.TipoMovimiento;
+import com.tienda.producto.CodigoProducto;
 import com.tienda.inventario.MovimientoController;
 import com.tienda.producto.ProductoModel;
 
@@ -74,7 +75,7 @@ public class InventarioPane {
                             try { p.setPrecio(Double.parseDouble(pre.trim())); } catch (Exception ex) {}
                             try { p.setCantidad(Integer.parseInt(cant.trim())); } catch (Exception ex) {}
                             TextInputDialog dCodigo = new TextInputDialog(); dCodigo.setHeaderText("Código (opcional):");
-                            dCodigo.showAndWait().ifPresent(code -> p.setCodigo(code.trim()));
+                            dCodigo.showAndWait().ifPresent(code -> p.setCodigo(new CodigoProducto(code.trim())));
                             TextInputDialog dProv = new TextInputDialog(); dProv.setHeaderText("Proveedor (opcional):");
                             dProv.showAndWait().ifPresent(prov -> p.setProveedor(prov.trim()));
                             TextInputDialog dCat = new TextInputDialog(); dCat.setHeaderText("Categoría (opcional):");
@@ -98,8 +99,8 @@ public class InventarioPane {
                     nn.showAndWait().ifPresent(nombre -> { p.setNombre(nombre);
                         TextInputDialog pp = new TextInputDialog(String.valueOf(p.getPrecio())); pp.setHeaderText("Precio:");
                         pp.showAndWait().ifPresent(pre -> { try { p.setPrecio(Double.parseDouble(pre.trim())); } catch (Exception ex) {};
-                            TextInputDialog pc = new TextInputDialog(p.getCodigo() == null ? "" : p.getCodigo()); pc.setHeaderText("Código (opcional):");
-                            pc.showAndWait().ifPresent(code -> p.setCodigo(code.trim()));
+                            TextInputDialog pc = new TextInputDialog(p.getCodigo() == null ? "" : p.getCodigo().getValor()); pc.setHeaderText("Código (opcional):");
+                            pc.showAndWait().ifPresent(code -> p.setCodigo(new CodigoProducto(code.trim())));
                             TextInputDialog prov = new TextInputDialog(p.getProveedor() == null ? "" : p.getProveedor()); prov.setHeaderText("Proveedor (opcional):");
                             prov.showAndWait().ifPresent(pr -> p.setProveedor(pr.trim()));
                             TextInputDialog cat = new TextInputDialog(p.getCategoria() == null ? "" : p.getCategoria()); cat.setHeaderText("Categoría (opcional):");

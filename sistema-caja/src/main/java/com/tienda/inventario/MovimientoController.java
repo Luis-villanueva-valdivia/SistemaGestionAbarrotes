@@ -98,14 +98,14 @@ public class MovimientoController {
      * @param tipo       tipo ya normalizado ({@link TipoMovimiento#ENTRADA} o {@link TipoMovimiento#SALIDA})
      * @param cantidad   cantidad del movimiento
      */
-    // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): sale de JavaFXApp la creación del movimiento y fecha
+    // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): sale de JavaFXApp la creación del movimiento y de MovimientoDAO
     // [DAT-05] Replace Type Code with Class: recibe TipoMovimiento en lugar de texto
     public void registrarMovimiento(int productoId, TipoMovimiento tipo, int cantidad) {
         MovimientoInventarioModel m = new MovimientoInventarioModel();
         m.setProductoId(productoId);
         m.setTipo(tipo);
         m.setCantidad(cantidad);
-        m.setFecha(java.time.LocalDateTime.now());
+        m.setFecha(LocalDateTime.now().toString());
         movimientoDAO.registrar(m);
     }
 
