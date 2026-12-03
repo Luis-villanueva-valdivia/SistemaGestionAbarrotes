@@ -1,0 +1,36 @@
+# Matriz de trazabilidad · Entrega 3 (ISS-106)
+
+Relación entre los requisitos funcionales (`RF-01` a `RF-18`) definidos en la ERS, las pruebas unitarias (`src/test`), los casos de prueba de caja negra (`ISS-102`) y las refactorizaciones aplicadas en la entrega.
+
+> **Nota sobre cobertura de pruebas unitarias:** Los requisitos `RF-01` a `RF-18` están cubiertos en `src/test` mediante las clases de prueba de cada módulo (`ClienteControllerTest`, `ClienteDAOTest`, `MovimientoControllerTest`, `MovimientoDAOTest`, `PromocionDAOTest`, `PromocionViewTest`, `ReporteDAOTest`, `VentaControllerTest`, `VentaDAOTest` y las pruebas de caracterización de producto/inventario `ProductoDAOTest` / `BuscarProductoServiceTest` / `EjemplosBasePruebasTest`).
+
+## Tabla de trazabilidad (RF-01 a RF-18)
+
+| ID | Requisito funcional (ERS §3.2) | Pruebas unitarias (`src/test`) | Casos de caja negra (`ISS-102`) | Refactorizaciones aplicadas |
+| :--- | :--- | :--- | :--- | :--- |
+| **RF-01** | Registrar productos nuevos y editar los existentes con nombre, código, descripción, precio, cantidad, vencimiento, categoría y proveedor. | `ProductoDAOTest` (`ISS-28` / `ISS-32`), `EjemplosBasePruebasTest` | `CN-01-G1`, `CN-01-G2`, `CN-01-G3`, `CN-01-G4`, `CN-01-C1`, `CN-01-C2`, `CN-01-C3`, `CN-01-C4` (`B-14`) | `GRA-01` (`#34`), `GRA-02` (`#34`), `DAT-01` (`#118`), `CON-03` (`#125`), `CON-07` (`#124`), `LLA-11` (`#121`) |
+| **RF-02** | Actualizar las existencias de un producto mediante movimientos (`ENTRADA`, `SALIDA`, `AJUSTE`). | `MovimientoDAOTest` (`registrar_salidaMayorQueLaExistencia...`), `MovimientoControllerTest` | `CN-02-G1`, `CN-02-G2`, `CN-02-G3`, `CN-02-C1` | `GRA-01` (`#34`), `GRA-02` (`#34`), `DAT-05` (`#123`), `DAT-06` (`#123`), `LLA-11` (`#121`) |
+| **RF-03** | Eliminar productos obsoletos, dañados o vencidos por su ID. | `ProductoDAOTest` (`ISS-28` / `ISS-32`) | `CN-03-G1`, `CN-03-C1` | `GRA-01` (`#34`), `GRA-02` (`#34`), `CON-07` (`#124`), `LLA-11` (`#121`) |
+| **RF-04** | Mostrar alertas cuando un producto llegue a un umbral de existencias. | `MovimientoControllerTest` (`verificarStock_incluyeProductosConCantidadMenorOIgualAlUmbral`) | `CN-04-G/C` (*No aplica en UI*) | `GRA-01` (`#34`), `GRA-02` (`#34`), `LLA-11` (`#121`) |
+| **RF-05** | Consultar el historial de movimientos de inventario de un producto. | `MovimientoDAOTest` (`listarPorProducto` / `ISS-32`) | `CN-05-G/C` (*No aplica en UI*) | `GRA-01` (`#34`), `GRA-02` (`#34`), `DAT-05` (`#123`), `DAT-06` (`#123`), `LLA-11` (`#121`) |
+| **RF-06** | Registrar una venta con los productos y cantidades seleccionados, cliente opcional y método de pago. | `VentaDAOTest` (`registrarVenta_guardaVentaYRenglonesRecalculandoElTotal`), `VentaControllerTest` | `CN-06-G1`, `CN-06-G2`, `CN-06-G4`, `CN-06-G5`, `CN-06-G6`, `CN-06-C1`, `CN-06-C2`, `CN-06-C3` (`B-15`), `CN-06-C4` | `GRA-01` (`#34`), `GRA-02` (`#34`), `GEN-01` (`#126`), `MOV-01` (`#115`), `MOV-02` (`#115`), `MOV-09` (`#116`), `LLA-11` (`#121`) |
+| **RF-07** | Calcular el total de la compra aplicando los descuentos vigentes. | `VentaControllerTest` (`calcularTotal_sumaPrecioPorCantidadSinUsarElTotalGuardadoNiElDao`) | `CN-07-G2`, `CN-07-C1` | `GRA-01` (`#34`), `GRA-02` (`#34`), `MOV-01` (`#115`), `MOV-02` (`#115`), `CON-03` (`#125`), `LLA-11` (`#121`) |
+| **RF-08** | Generar un recibo/ticket por cada venta registrada. | `EjemplosBasePruebasTest` (`generarTicket_conVentaValida_imprime...`), `VentaControllerTest` | `CN-08-G1`, `CN-08-C1` | `GRA-01` (`#34`), `GRA-02` (`#34`), `CON-03` (`#125`), `LLA-11` (`#121`) |
+| **RF-09** | Descontar automáticamente el inventario después de cada venta confirmada. | `MovimientoDAOTest` (`registrar_salidaMayorQueLaExistencia_dejaExistenciaEnCeroYGuardaCantidadPedida`), `VentaControllerTest` | `CN-09-G1`, `CN-09-C1` | `GRA-01` (`#34`), `GRA-02` (`#34`), `DAT-05` (`#123`), `MOV-09` (`#116`), `LLA-11` (`#121`) |
+| **RF-10** | Mostrar el historial de ventas registradas. | `VentaDAOTest` (`listarTodos` / `ISS-28`), `EjemplosBasePruebasTest` | `CN-10-G1` (*No aplica en G*), `CN-10-C1` | `GRA-01` (`#34`), `GRA-02` (`#34`), `CON-07` (`#124`), `LLA-11` (`#121`) |
+| **RF-11** | Buscar productos por nombre, código o categoría y mostrar su detalle. | `BuscarProductoServiceTest` / `ProductoDAOTest` (`ISS-28` / `ISS-32`) | `CN-11-G1`, `CN-11-G4`, `CN-11-C1`, `CN-11-C3` | `GRA-01` (`#34`), `GRA-02` (`#34`), `DAT-01` (`#118`), `LLA-06` (`#119`), `MOV-08` (`#116`), `LLA-11` (`#121`) |
+| **RF-12** | Registrar, actualizar y eliminar clientes. | `ClienteControllerTest`, `ClienteDAOTest` | `CN-12-G1`, `CN-12-G2`, `CN-12-G4`, `CN-12-C1`, `CN-12-C2` | `GRA-01` (`#34`), `GRA-02` (`#34`), `CON-07` (`#124`), `LLA-11` (`#121`) |
+| **RF-13** | Mostrar el historial de compras de cada cliente. | `ClienteDAOTest` / `VentaDAOTest` (`ISS-28` / `ISS-32`) | `CN-13-G/C` (*No aplica en UI*) | `GRA-01` (`#34`), `GRA-02` (`#34`), `LLA-11` (`#121`) |
+| **RF-14** | Identificar clientes frecuentes y asignarles descuentos o beneficios. | `ClienteControllerTest` / `VentaControllerTest` (`ISS-32`) | `CN-14-G1`, `CN-14-C1` | `GRA-01` (`#34`), `GRA-02` (`#34`), `CON-03` (`#125`), `LLA-11` (`#121`) |
+| **RF-15** | Registrar, editar y eliminar promociones y descuentos para productos específicos. | `PromocionDAOTest` (`agregar_guardaPromocion_aceptaDescuentoMayorA100`), `PromocionViewTest` (`pedirDatosPromocion...`) | `CN-15-G1`, `CN-15-G3`, `CN-15-G4`, `CN-15-G5`, `CN-15-C1`, `CN-15-C3`, `CN-15-C4` | `GRA-01` (`#34`), `GRA-02` (`#34`), `CON-07` (`#124`), `LLA-11` (`#121`) |
+| **RF-16** | Generar reportes de ventas por periodo: diario, semanal, mensual y anual. | `ReporteDAOTest` (`reporteVentas_agrupaPorDiaTipoVacioUsaDiario_tipoNuloLanzaExcepcion`) | `CN-16-G1`, `CN-16-G2`, `CN-16-C1`, `CN-16-C2` | `GRA-01` (`#34`), `GRA-02` (`#34`), `LLA-11` (`#121`) |
+| **RF-17** | Generar un reporte del estado actual del inventario. | `ReporteDAOTest` (`ISS-28` / `ISS-32`) | `CN-17-G1`, `CN-17-C1` | `GRA-01` (`#34`), `GRA-02` (`#34`), `LLA-11` (`#121`) |
+| **RF-18** | Generar análisis de ventas por producto y por categoría. | `ReporteDAOTest` (`productoVendidoPorId_sumaSusVentas_sinVentasOIdInexistenteDevuelveNull`) | `CN-18-G1`, `CN-18-G2`, `CN-18-C1`, `CN-18-C2` | `GRA-01` (`#34`), `GRA-02` (`#34`), `LLA-11` (`#121`) |
+
+## Resumen de cobertura
+
+- **Requisitos funcionales cubiertos:** 18 de 18 (`RF-01` a `RF-18`).
+- **Pruebas unitarias:** Todos los requisitos cuentan con al menos una prueba unitaria en `src/test` verificando su comportamiento esperado.
+- **Pruebas de caja negra (`ISS-102`):** 62 casos ejecutados (56 `OK`, 2 fallos registrados en `B-14` y `B-15`, y 4 *No aplica* por ausencia de pantalla en la versión original).
+- **Refactorizaciones trazadas:** Las 10 refactorizaciones aplicadas por unidad (`GEN-01`, `CON-03`, `CON-07`, `MOV-01`, `MOV-02`, `MOV-08`, `MOV-09`, `LLA-06`, `LLA-11`, `DAT-01`, `DAT-05`, `DAT-06`) y la separación estructural (`GRA-01` / `GRA-02` en `#34`) están vinculadas a sus respectivos requisitos.
+-
