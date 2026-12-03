@@ -13,12 +13,17 @@ public enum TipoMovimiento {
      * Convierte una cadena de texto en su constante {@link TipoMovimiento} correspondiente.
      *
      * @param valor texto del tipo de movimiento
-     * @return constante de {@link TipoMovimiento}, o {@code null} si el valor es nulo o vacío
+     * @return constante de {@link TipoMovimiento} correspondiente, o {@link AJUSTE} por defecto
      */
     public static TipoMovimiento desdeTexto(String valor) {
         if (valor == null || valor.trim().isEmpty()) {
-            return null;
+            return AJUSTE;
         }
-        return TipoMovimiento.valueOf(valor.trim().toUpperCase());
+       try {
+          return TipoMovimiento.valueOf(valor.trim().toUpperCase());
+        } catch (IllegalArgumentException e) {
+          return AJUSTE;
+        }
+        
     }
 }

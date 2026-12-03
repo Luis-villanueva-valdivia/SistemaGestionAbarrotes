@@ -74,6 +74,7 @@ public class MovimientoInventarioModel {
     // [DAT-05] Replace Type Code with Class: sobrecarga de compatibilidad para clientes existentes
     /**
      * Establece el tipo de movimiento a partir de una cadena de texto
+     * Si el texto es nulo, vacio o invalido, asigna {@link TipoMovimiento#AJUSTE}
      *
      * @param tipo texto del tipo de movimiento
      */
