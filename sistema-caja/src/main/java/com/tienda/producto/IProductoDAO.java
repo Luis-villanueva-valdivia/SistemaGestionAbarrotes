@@ -2,6 +2,13 @@ package com.tienda.producto;
 
 import java.util.List;
 
+/**
+ * Operaciones de acceso a datos de los productos.
+ *
+ * <p>Las búsquedas por ID, código, nombre y categoría tienen implementación por
+ * defecto que delega en {@link BuscarProductoService}; quien llama no necesita
+ * {@link #getBuscador()}.</p>
+ */
 public interface IProductoDAO {
     void agregar(ProductoModel p);
     void actualizar(ProductoModel p);

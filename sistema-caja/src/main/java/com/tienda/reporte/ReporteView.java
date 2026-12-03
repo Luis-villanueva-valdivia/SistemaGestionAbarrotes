@@ -3,6 +3,10 @@ package com.tienda.reporte;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Vista de consola del módulo de reportes: muestra el menú y los reportes que
+ * entrega {@link ReporteController}.
+ */
 public class ReporteView {
 
     // [CON-07] Remove Control Flag

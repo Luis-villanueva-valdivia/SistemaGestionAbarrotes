@@ -2,6 +2,13 @@ package com.tienda.cliente;
 
 import java.util.List;
 
+/**
+ * Controlador del módulo de clientes: registra, busca, actualiza y elimina
+ * clientes a través de {@link IClienteDAO}.
+ *
+ * <p>Lo usan la pestaña de clientes de JavaFX, la consola y {@code VentaController}
+ * para el cliente por teléfono; ninguno usa el DAO directamente.</p>
+ */
 public class ClienteController {
 
     private final IClienteDAO clienteDAO;

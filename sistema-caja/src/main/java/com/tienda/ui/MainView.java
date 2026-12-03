@@ -22,6 +22,10 @@ import com.tienda.venta.VentaDAO;
 import com.tienda.venta.VentaModel;
 import com.tienda.venta.VentaView;
 
+/**
+ * Interfaz de consola del sistema: el menú principal y los submenús de clientes,
+ * inventario, ventas, promociones y reportes.
+ */
 public class MainView {
 
     private final Scanner scanner = new Scanner(System.in);

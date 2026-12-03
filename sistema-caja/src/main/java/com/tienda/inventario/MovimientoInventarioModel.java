@@ -2,6 +2,10 @@ package com.tienda.inventario;
 
 import java.time.LocalDateTime;
 
+/**
+ * Movimiento de inventario de un producto: su fecha, su tipo (entrada, salida o
+ * ajuste) y la cantidad.
+ */
 // [DAT-05] Replace Type Code with Class: el tipo de movimiento usa el enum TipoMovimiento
 // [DAT-06] Replace Data Value with Object: la fecha del movimiento usa el objeto FechaMovimiento
 public class MovimientoInventarioModel {
@@ -24,7 +28,7 @@ public class MovimientoInventarioModel {
 
     // [DAT-05] Replace Type Code with Class
     /**
-     * Obtiene el tipo de movimiento de inventario
+     * Obtiene el tipo de movimiento de inventario.
      *
      * @return constante {@link TipoMovimiento} del movimiento
      */
@@ -65,7 +69,7 @@ public class MovimientoInventarioModel {
 
     // [DAT-05] Replace Type Code with Class
     /**
-     * Establece el tipo de movimiento de inventario
+     * Establece el tipo de movimiento de inventario.
      *
      * @param tipo constante {@link TipoMovimiento} a asignar
      */
@@ -73,8 +77,8 @@ public class MovimientoInventarioModel {
 
     // [DAT-05] Replace Type Code with Class: sobrecarga de compatibilidad para clientes existentes
     /**
-     * Establece el tipo de movimiento a partir de una cadena de texto
-     * Si el texto es nulo, vacio o invalido, asigna {@link TipoMovimiento#AJUSTE}
+     * Establece el tipo de movimiento a partir de una cadena de texto.
+     * Si el texto es nulo, vacío o inválido, asigna {@link TipoMovimiento#AJUSTE}.
      *
      * @param tipo texto del tipo de movimiento
      */

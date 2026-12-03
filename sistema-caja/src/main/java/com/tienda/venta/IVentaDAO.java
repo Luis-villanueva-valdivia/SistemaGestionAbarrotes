@@ -4,6 +4,9 @@ import java.util.List;
 
 import com.tienda.reporte.ReporteModel;
 
+/**
+ * Operaciones de acceso a datos de las ventas.
+ */
 public interface IVentaDAO {
     void registrar(VentaModel v);
     void historial();

@@ -4,7 +4,7 @@ import java.util.Objects;
 
 // [DAT-01] Replace Data Value with Object: encapsula la fecha de vencimiento en su propia clase
 /**
- * Representa la fecha de vencimiento de un producto
+ * Representa la fecha de vencimiento de un producto.
  */
 public class Vencimiento {
     private final String fecha;
@@ -19,7 +19,7 @@ public class Vencimiento {
     }
 
     /**
-     * Obtiene la fecha de vencimiento en texto
+     * Obtiene la fecha de vencimiento en texto.
      *
      * @return fecha de vencimiento
      */
@@ -27,11 +27,22 @@ public class Vencimiento {
         return fecha;
     }
 
+    /**
+     * Devuelve la fecha de vencimiento en texto, tal como se guardó.
+     *
+     * @return la fecha de vencimiento en texto
+     */
     @Override
     public String toString() {
         return fecha;
     }
 
+    /**
+     * Compara dos objetos por su texto: son iguales si guardan el mismo valor.
+     *
+     * @param o objeto a comparar
+     * @return {@code true} si {@code o} es del mismo tipo y tiene el mismo texto
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -40,6 +51,11 @@ public class Vencimiento {
         return Objects.equals(fecha, that.fecha);
     }
 
+    /**
+     * Calcula el código hash a partir del texto, igual que {@link #equals(Object)}.
+     *
+     * @return el código hash
+     */
     @Override
     public int hashCode() {
         return Objects.hash(fecha);

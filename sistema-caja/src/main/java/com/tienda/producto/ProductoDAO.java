@@ -10,6 +10,10 @@ import java.util.List;
 
 import com.tienda.util.ConexionDB;
 
+/**
+ * Acceso a la base de datos de los productos (tabla {@code producto}): alta,
+ * cambio, baja y listado.
+ */
 public class ProductoDAO implements IProductoDAO {
 
     private final Connection conn;
@@ -18,6 +22,13 @@ public class ProductoDAO implements IProductoDAO {
         conn = ConexionDB.getInstancia().getConexion();
     }
 
+    /**
+     * Guarda un producto nuevo y le asigna el ID que generó la base de datos.
+     *
+     * <p>Si no hay conexión, solo imprime un aviso.</p>
+     *
+     * @param p producto a guardar; al terminar queda con su ID
+     */
     @Override
     public void agregar(ProductoModel p) {
         if (conn == null) {
@@ -45,6 +56,13 @@ public class ProductoDAO implements IProductoDAO {
         }
     }
 
+    /**
+     * Actualiza en la base de datos los datos del producto con el ID de {@code p}.
+     *
+     * <p>Si no hay conexión, solo imprime un aviso.</p>
+     *
+     * @param p producto con su ID y los datos nuevos
+     */
     @Override
     public void actualizar(ProductoModel p) {
         if (conn == null) {

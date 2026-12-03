@@ -1,5 +1,11 @@
 package com.tienda.producto;
 
+/**
+ * Producto del inventario: nombre, precio, cantidad en stock, vencimiento, código,
+ * descripción, categoría y proveedor.
+ *
+ * <p>También calcula su subtotal y crea la copia que se agrega al carrito.</p>
+ */
 // [DAT-01] Replace Data Value with Object: vencimiento y código ahora usan objetos dedicados
 public class ProductoModel {
     private int id;
@@ -20,7 +26,7 @@ public class ProductoModel {
 
     // [DAT-01] Replace Data Value with Object
     /**
-     * Obtiene el objeto de vencimiento del producto
+     * Obtiene el objeto de vencimiento del producto.
      * 
      * @return objeto {@link Vencimiento} del producto
      */
@@ -32,7 +38,7 @@ public class ProductoModel {
 
     // [DAT-01] Replace Data Value with Object
     /**
-     * Obtiene el objeto de codigo del producto
+     * Obtiene el objeto de código del producto.
      * 
      * @return objeto {@link CodigoProducto} del producto
      */
