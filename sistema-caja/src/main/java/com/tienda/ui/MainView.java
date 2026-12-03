@@ -32,8 +32,9 @@ public class MainView {
     private final VentaView ventaView = new VentaView();
     private final VentaDAO ventaDAO = new VentaDAO();
     // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): ventas en consola usa el mismo VentaController que JavaFX
+    // [LLA-11] Agregar parámetro (Add Parameter): VentaController recibe el MovimientoDAO
     private final VentaController ventaController =
-            new VentaController(ventaDAO, new ProductoDAO(), new ClienteController(new ClienteDAO()));
+            new VentaController(ventaDAO, new ProductoDAO(), new ClienteController(new ClienteDAO()), new MovimientoDAO());
     private final PromocionController promocionController = new PromocionController();
     private final PromocionView promocionView = new PromocionView();
     private final ReporteController reporteController = new ReporteController();

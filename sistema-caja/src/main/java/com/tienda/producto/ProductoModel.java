@@ -1,37 +1,88 @@
 package com.tienda.producto;
 
+// [DAT-01] Replace Data Value with Object: vencimiento y código ahora usan objetos dedicados
 public class ProductoModel {
     private int id;
     private String nombre;
     private double precio;
     private int cantidad;
-    private String vencimiento;
+    private Vencimiento vencimiento;
     private String descripcion;
     private String categoria;
     private String proveedor;
-    private String codigo;
+    private CodigoProducto codigo;
 
     //Getters
     public int getId() { return id; }
     public String getNombre() { return nombre; }
     public double getPrecio() { return precio; }
     public int getCantidad() { return cantidad; }
-    public String getVencimiento() { return vencimiento; }
+
+    // [DAT-01] Replace Data Value with Object
+    /**
+     * Obtiene el objeto de vencimiento del producto
+     * 
+     * @return objeto {@link Vencimiento} del producto
+     */
+    public Vencimiento getVencimiento() { return vencimiento; }
+
     public String getDescripcion() { return descripcion; }
     public String getCategoria() { return categoria; }
     public String getProveedor() { return proveedor; }
-    public String getCodigo() { return codigo; }
+
+    // [DAT-01] Replace Data Value with Object
+    /**
+     * Obtiene el objeto de codigo del producto
+     * 
+     * @return objeto {@link CodigoProducto} del producto
+     */
+    public CodigoProducto getCodigo() { return codigo; }
 
     //Setters
     public void setId(int id) { this.id = id; }
     public void setNombre(String nombre) { this.nombre = nombre; }
     public void setPrecio(double precio) { this.precio = precio; }
     public void setCantidad(int cantidad) { this.cantidad = cantidad; }
-    public void setVencimiento(String vencimiento) { this.vencimiento = vencimiento; }
+
+   // [DAT-01] Replace Data Value with Object
+    /**
+     * Establece la fecha de vencimiento del producto.
+     *
+     * @param vencimiento objeto {@link Vencimiento} a asignar
+     */
+    public void setVencimiento(Vencimiento vencimiento) { this.vencimiento = vencimiento; }
+
+    // [DAT-01] Replace Data Value with Object: sobrecarga de compatibilidad
+    /**
+     * Establece la fecha de vencimiento del producto a partir de una cadena de texto.
+     *
+     * @param vencimiento cadena con la fecha de vencimiento
+     */
+    public void setVencimiento(String vencimiento) {
+        this.vencimiento = vencimiento != null ? new Vencimiento(vencimiento) : null;
+    }
+
     public void setDescripcion(String descripcion) { this.descripcion = descripcion; }
     public void setCategoria(String categoria) { this.categoria = categoria; }
     public void setProveedor(String proveedor) { this.proveedor = proveedor; }
-    public void setCodigo(String codigo) { this.codigo = codigo; }
+
+    // [DAT-01] Replace Data Value with Object
+    /**
+     * Establece el código del producto.
+     *
+     * @param codigo objeto {@link CodigoProducto} a asignar
+     */
+    public void setCodigo(CodigoProducto codigo) { this.codigo = codigo; }
+
+    // [DAT-01] Replace Data Value with Object: sobrecarga de compatibilidad
+    /**
+     * Establece el código del producto a partir de una cadena de texto.
+     *
+     * @param codigo cadena con el código del producto
+     */
+    public void setCodigo(String codigo) {
+        this.codigo = codigo != null ? new CodigoProducto(codigo) : null;
+    }
 
     public void actualizarStock() {
         if (this.cantidad > 0) {

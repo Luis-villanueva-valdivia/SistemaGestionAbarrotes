@@ -2,9 +2,10 @@ package com.tienda.venta;
 
 import java.util.List;
 
+import com.tienda.inventario.TipoMovimiento;
 import com.tienda.cliente.ClienteController;
 import com.tienda.cliente.ClienteModel;
-import com.tienda.inventario.MovimientoDAO;
+import com.tienda.inventario.IMovimientoDAO;
 import com.tienda.inventario.MovimientoInventarioModel;
 import com.tienda.producto.IProductoDAO;
 import com.tienda.producto.ProductoModel;
@@ -22,44 +23,55 @@ public class VentaController {
     private IVentaDAO ventaDAO;
     private final IProductoDAO productoDAO;
     private final ClienteController clienteController;
+    private final IMovimientoDAO movimientoDAO;
 
     /**
      * Crea el controlador solo con el DAO de ventas.
      *
-     * <p>Sirve para registrar ventas y calcular totales. Los métodos que buscan
-     * productos o clientes necesitan el constructor completo.</p>
+     * <p>Sirve para calcular totales y armar tickets. Los métodos que buscan
+     * productos o clientes, y {@link #registrarVenta(VentaModel)}, necesitan el
+     * constructor completo.</p>
      *
      * @param ventaDAO DAO de ventas
      */
     public VentaController(IVentaDAO ventaDAO) {
-        this(ventaDAO, null, null);
+        this(ventaDAO, null, null, null);
     }
 
+    // [LLA-11] Agregar parámetro (Add Parameter): recibe IMovimientoDAO en lugar de crear MovimientoDAO en registrarVenta
     /**
      * Crea el controlador con todo lo que usan las pantallas de ventas.
      *
      * @param ventaDAO          DAO de ventas
      * @param productoDAO       DAO de productos, para buscar el producto y su stock
      * @param clienteController controlador de clientes, para el cliente por teléfono
+     * @param movimientoDAO     DAO de movimientos, para registrar la salida de inventario de cada venta
      */
-    public VentaController(IVentaDAO ventaDAO, IProductoDAO productoDAO, ClienteController clienteController) {
+    public VentaController(IVentaDAO ventaDAO, IProductoDAO productoDAO, ClienteController clienteController,
+            IMovimientoDAO movimientoDAO) {
         this.ventaDAO = ventaDAO;
         this.productoDAO = productoDAO;
         this.clienteController = clienteController;
+        this.movimientoDAO = movimientoDAO;
     }
 
-    // Registrar venta
+    // [LLA-11] Agregar parámetro (Add Parameter): usa el IMovimientoDAO recibido en el constructor
+    /**
+     * Guarda la venta y registra un movimiento de tipo SALIDA por cada producto
+     * vendido, para ajustar el inventario.
+     *
+     * @param v venta a registrar; no debe ser {@code null}
+     */
     public void registrarVenta(VentaModel v) {
         ventaDAO.registrarVenta(v);
         // Por cada producto vendido, registrar un movimiento de tipo SALIDA para ajustar inventario
-        MovimientoDAO movDao = new MovimientoDAO();
         for (ProductoModel p : v.getProductos()) {
             MovimientoInventarioModel m = new MovimientoInventarioModel();
             m.setProductoId(p.getId());
-            m.setTipo("SALIDA");
+            m.setTipo(TipoMovimiento.SALIDA);
             m.setCantidad(p.getCantidad());
             m.setFecha(java.time.LocalDateTime.now().toString());
-            movDao.registrar(m);
+            movimientoDAO.registrar(m);
         }
     }
 
