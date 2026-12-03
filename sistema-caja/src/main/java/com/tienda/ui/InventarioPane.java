@@ -1,5 +1,6 @@
 package com.tienda.ui;
 
+import com.tienda.inventario.TipoMovimiento;
 import com.tienda.producto.CodigoProducto;
 import com.tienda.inventario.MovimientoController;
 import com.tienda.producto.ProductoModel;
@@ -122,7 +123,7 @@ public class InventarioPane {
             pid.showAndWait().ifPresent(pidStr -> {
                 TextInputDialog tt = new TextInputDialog(); tt.setHeaderText("Tipo (ENTRADA/SALIDA):");
                 tt.showAndWait().ifPresent(tipo -> {
-                    String tipoNorm = movimientoController.normalizarTipoMovimiento(tipo);
+                    TipoMovimiento tipoNorm = movimientoController.normalizarTipoMovimiento(tipo);
                     if (tipoNorm == null) {
                         new Alert(AlertType.ERROR, "Tipo inválido. Use ENTRADA o SALIDA.").show();
                         return;

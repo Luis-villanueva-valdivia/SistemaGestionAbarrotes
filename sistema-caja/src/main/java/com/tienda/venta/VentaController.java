@@ -2,6 +2,7 @@ package com.tienda.venta;
 
 import java.util.List;
 
+import com.tienda.inventario.TipoMovimiento;
 import com.tienda.cliente.ClienteController;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.inventario.IMovimientoDAO;
@@ -67,7 +68,7 @@ public class VentaController {
         for (ProductoModel p : v.getProductos()) {
             MovimientoInventarioModel m = new MovimientoInventarioModel();
             m.setProductoId(p.getId());
-            m.setTipo("SALIDA");
+            m.setTipo(TipoMovimiento.SALIDA);
             m.setCantidad(p.getCantidad());
             m.setFecha(java.time.LocalDateTime.now().toString());
             movimientoDAO.registrar(m);

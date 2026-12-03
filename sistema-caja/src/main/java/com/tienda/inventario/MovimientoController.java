@@ -64,31 +64,43 @@ public class MovimientoController {
 
     // ===================== MOVIMIENTOS =====================
 
-    /**
+   /**
      * Normaliza el tipo de movimiento que captura la interfaz gráfica: AJUSTE se
      * trata como ENTRADA y solo se aceptan ENTRADA o SALIDA.
      *
      * @param tipo texto capturado por el usuario; no debe ser {@code null}
-     * @return "ENTRADA" o "SALIDA", o {@code null} si el tipo no es válido
+     * @return {@link TipoMovimiento#ENTRADA} o {@link TipoMovimiento#SALIDA}, o {@code null} si el tipo no es válido
      */
-// [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): sale de JavaFXApp la normalización y validación del tipo
-    public String normalizarTipoMovimiento(String tipo) {
-        String tipoNorm = tipo.trim().equalsIgnoreCase("AJUSTE") ? "ENTRADA" : tipo.trim().toUpperCase();
-        if (!tipoNorm.equalsIgnoreCase("ENTRADA") && !tipoNorm.equalsIgnoreCase("SALIDA")) {
+    // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): sale de JavaFXApp la normalización y validación
+    // [DAT-05] Replace Type Code with Class: normaliza y devuelve TipoMovimiento en lugar de texto
+    public TipoMovimiento normalizarTipoMovimiento(String tipo) {
+        if (tipo == null) {
             return null;
         }
-        return tipoNorm;
+        try {
+            TipoMovimiento parsed = TipoMovimiento.valueOf(tipo.trim().toUpperCase());
+            if (parsed == TipoMovimiento.AJUSTE) {
+                return TipoMovimiento.ENTRADA;
+            }
+            if (parsed == TipoMovimiento.ENTRADA || parsed == TipoMovimiento.SALIDA) {
+                return parsed;
+            }
+            return null;
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
     }
 
     /**
      * Arma un movimiento con la fecha y hora actuales y lo registra.
      *
      * @param productoId ID del producto
-     * @param tipo       tipo ya normalizado ("ENTRADA" o "SALIDA")
+     * @param tipo       tipo ya normalizado ({@link TipoMovimiento#ENTRADA} o {@link TipoMovimiento#SALIDA})
      * @param cantidad   cantidad del movimiento
      */
-// [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): sale de JavaFXApp la creación del movimiento y de MovimientoDAO
-    public void registrarMovimiento(int productoId, String tipo, int cantidad) {
+    // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation): sale de JavaFXApp la creación del movimiento y de MovimientoDAO
+    // [DAT-05] Replace Type Code with Class: recibe TipoMovimiento en lugar de texto
+    public void registrarMovimiento(int productoId, TipoMovimiento tipo, int cantidad) {
         MovimientoInventarioModel m = new MovimientoInventarioModel();
         m.setProductoId(productoId);
         m.setTipo(tipo);
@@ -98,10 +110,23 @@ public class MovimientoController {
     }
 
     /**
-     * Registra un movimiento ya armado (lo usa la consola).
+     * Sobrecarga de compatibilidad para registrar un movimiento recibiendo el tipo en texto.
      *
-     * @param m movimiento a guardar
+     * @param productoId ID del producto
+     * @param tipo       tipo en texto ("ENTRADA" o "SALIDA")
+     * @param cantidad   cantidad del movimiento
      */
+    // [DAT-05] Replace Type Code with Class: sobrecarga de compatibilidad
+    public void registrarMovimiento(int productoId, String tipo, int cantidad) {
+        registrarMovimiento(productoId, normalizarTipoMovimiento(tipo), cantidad);
+    }
+
+    /**
+     * Registra directamente un modelo de movimiento de inventario.
+     *
+     * @param m modelo de movimiento a registrar
+     */
+    // [GRA-01] Separar dominio de la presentación (Separate Domain from Presentation)
     public void registrarMovimiento(MovimientoInventarioModel m) {
         movimientoDAO.registrar(m);
     }

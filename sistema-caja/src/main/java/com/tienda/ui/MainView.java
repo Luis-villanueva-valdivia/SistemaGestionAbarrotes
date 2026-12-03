@@ -40,9 +40,12 @@ public class MainView {
     private final ReporteController reporteController = new ReporteController();
     private final ReporteView reporteView = new ReporteView();
 
+    // [CON-07] Eliminar la variable de control (Remove Control Flag): se sale del menú con return.
+    /**
+     * Muestra el menú principal y procesa opciones hasta que el usuario elige salir.
+     */
     public void mostrarMenu() {
-        boolean running = true;
-        while (running) {
+        while (true) {
             System.out.println("\n=== SISTEMA DE CAJA - MENU PRINCIPAL ===");
             System.out.println("1) Clientes");
             System.out.println("2) Inventario");
@@ -59,8 +62,8 @@ public class MainView {
                 case "4" -> menuPromociones();
                 case "5" -> menuReportes();
                 case "0" -> {
-                    running = false;
                     System.out.println("Saliendo...");
+                    return;
                 }
                 default -> System.out.println("Opción inválida");
             }
@@ -107,7 +110,7 @@ public class MainView {
     }
 
     // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): el menú usa MovimientoController en lugar de ProductoDAO y MovimientoDAO
-
+    // [CON-03] Sustituir condicionales anidados por cláusulas de guarda (Replace Nested Conditional with Guard Clauses): se sale temprano ante condiciones de salida.
     private void menuInventario() {
         System.out.println("\n--- Inventario ---");
         System.out.println("1) Listar productos");
@@ -130,20 +133,28 @@ public class MainView {
             }
             case "3" -> {
                 int id = inventarioView.pedirIdProducto(scanner);
-                if (id > 0) {
-                    ProductoModel encontrado = movimientoController.buscarProductoPorId(id);
-                    if (encontrado == null) {
-                        System.out.println("Producto no encontrado.");
-                    } else {
-                        System.out.println("Ingrese nuevos datos (dejar vacío para mantener valor actual):");
-                        ProductoModel nuevo = inventarioView.pedirDatosProducto(scanner);
-                        if (nuevo != null) {
-                            nuevo.setId(id);
-                            movimientoController.actualizarProducto(nuevo);
-                            System.out.println("Producto actualizado.");
-                        }
-                    }
+
+                if (id <= 0) {
+                    return;
                 }
+
+                ProductoModel encontrado = movimientoController.buscarProductoPorId(id);
+
+                if (encontrado == null) {
+                    System.out.println("Producto no encontrado.");
+                    return;
+                }
+
+                System.out.println("Ingrese nuevos datos (dejar vacío para mantener valor actual):");
+                ProductoModel nuevo = inventarioView.pedirDatosProducto(scanner);
+
+                if (nuevo == null) {
+                    return;
+                }
+
+                nuevo.setId(id);
+                movimientoController.actualizarProducto(nuevo);
+                System.out.println("Producto actualizado.");
             }
             case "4" -> {
                 int idDel = inventarioView.pedirIdProducto(scanner);
