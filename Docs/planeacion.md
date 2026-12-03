@@ -1,6 +1,6 @@
-# Planeación — Entrega 2
+# Planeación — Entregas 2 y 3
 
-Issues, responsables, dependencias y calendario hasta la **Entrega 2 (martes 24 de noviembre)**. Las reglas de trabajo están en [`convenciones.md`](convenciones.md).
+Issues, responsables, dependencias y calendario de la **Entrega 2 (martes 24 de noviembre)** y de la **[Entrega 3 (jueves 3 de diciembre)](#5-entrega-3--versión-final)**. Las reglas de trabajo están en [`convenciones.md`](convenciones.md).
 
 **Qué pide la Entrega 2:** diagrama de clases y ejecución de las pruebas unitarias. Para esta entrega se presentan la matriz de *code smells*, las pruebas del comportamiento actual de las dos interfaces (10 pruebas, 2 por integrante) y el diagrama de clases del sistema actual.
 
@@ -135,3 +135,164 @@ flowchart LR
 | **En progreso** | Alguien está trabajando en su rama. |
 | **En revisión** | Tiene PR abierto y revisor asignado. |
 | **Hecho** | El PR se fusionó y el issue está cerrado. |
+
+---
+
+## 5. Entrega 3 — Versión final
+
+**Qué pide la Entrega 3:** el sistema refactorizado, con las pruebas de caja negra, la matriz de trazabilidad, el Javadoc, la matriz de refactorizaciones cerrada, el diagrama de clases del sistema refactorizado y la versión final `v2.0.0`.
+
+> [!NOTE]
+> **Ajuste al plan (30 de noviembre).** De los *code smells* detectados en la Entrega 2, cada integrante aplica **2 refactorizaciones** de su unidad: **10 en total**, contando la separación (#34) ya terminada más los 9 issues de #71 a #101. Las demás filas de la matriz quedan como *Descartado · Fuera de alcance: 2 refactorizaciones por integrante*.
+
+**Orden del plan de trabajo (propuesta):**
+
+**Separación (#34) → organización de datos y llamadas a métodos → movimiento de funciones, condicionales y generalización → caja negra → trazabilidad, Javadoc, matriz final y diagrama → versión final**
+
+### 5.1 Issues
+
+#### Milestone: Entrega 3 — Versión final
+
+| # | Issue | Responsable | Depende de | Para cuándo |
+|---|---|---|---|---|
+| #70 | ISS-70 · Docs · Agregar la planeación de la Entrega 3 | Luis | — | Sáb 28 · 14:00 |
+| **Separación** | | | | |
+| #34 | ISS-34 · Grandes refactorizaciones · Separar la interfaz de la lógica en JavaFXApp y las vistas de consola | Luis coordina | #23, #28 a #32 | Se cierra con sus 5 sub-issues |
+| #60 | ISS-60 · Grandes refactorizaciones · Separar la interfaz de la lógica del módulo de ventas (sub-issue de #34) | Luis | — | Dom 29 · 12:00 |
+| #61 | ISS-61 · Grandes refactorizaciones · Separar la interfaz de la lógica del módulo de clientes (sub-issue de #34) | Katherin | #29 | Dom 29 · 12:00 |
+| #67 | ISS-67 · Grandes refactorizaciones · Separar la interfaz de la lógica del módulo de promociones (sub-issue de #34) | Oswaldo | — | Dom 29 · 12:00 |
+| #68 | ISS-68 · Grandes refactorizaciones · Separar la interfaz de la lógica del módulo de reportes (sub-issue de #34) | Paola | — | Dom 29 · 12:00 |
+| #69 | ISS-69 · Grandes refactorizaciones · Separar la interfaz de la lógica del módulo de producto e inventario (sub-issue de #34) | José Armando | — | Dom 29 · 12:00 |
+| **Organización de datos y llamadas a métodos** | | | | |
+| #71 | ISS-71 · Organización de datos · Reemplazar el vencimiento y el código de ProductoModel por objetos (DAT-01) | Katherin | #34 | Mié 2 · 12:00 |
+| #73 | ISS-73 · Organización de datos · Reemplazar el tipo y la fecha de MovimientoInventarioModel por objetos (DAT-05, DAT-06) | Katherin | #34 | Mié 2 · 12:00 |
+| #76 | ISS-76 · Llamadas a métodos · Parametrizar la búsqueda de BuscarProductoService (LLA-06) | José Armando | #34, #71 | Mié 2 · 12:00 |
+| #79 | ISS-79 · Llamadas a métodos · Recibir IMovimientoDAO en el constructor de VentaController (LLA-11) | José Armando | #34 | Mié 2 · 12:00 |
+| **Movimiento de funciones, condicionales y generalización** | | | | |
+| #87 | ISS-87 · Generalización · Formar método plantilla en PagoEfectivo y PagoTarjeta (GEN-01) | Luis | — | Mié 2 · 12:00 |
+| #90 | ISS-90 · Movimiento de funciones · Mover el subtotal, el total y la copia del producto a sus modelos (MOV-01, MOV-02, MOV-09) | Paola | — | Mié 2 · 12:00 |
+| #94 | ISS-94 · Movimiento de funciones · Mover la búsqueda de productos al DAO y ocultar el delegado (MOV-08, MOV-10) | Paola | — | Mié 2 · 12:00 |
+| #99 | ISS-99 · Condicionales · Cláusulas de guarda al actualizar productos en consola (CON-03) | Oswaldo | #94 | Mié 2 · 12:00 |
+| #101 | ISS-101 · Condicionales · Quitar la variable de control de los menús de consola (CON-07) | Oswaldo | — | Mié 2 · 12:00 |
+| **Caja negra** | | | | |
+| #102 | ISS-102 · Pruebas · Pruebas de caja negra de las dos interfaces | José Armando | #71, #73, #76, #79, #87, #90, #94, #99, #101 | Mié 2 · 18:00 |
+| **Trazabilidad, Javadoc, matriz final y diagrama** | | | | |
+| #103 | ISS-103 · Docs · Completar y revisar el Javadoc del sistema refactorizado | Paola | #71 a #101 (las 9 refactorizaciones) | Mié 2 · 23:59 |
+| #104 | ISS-104 · Diagrama · Hacer el diagrama de clases del sistema refactorizado | Paola | #71 a #101 | Mié 2 · 23:59 |
+| #105 | ISS-105 · Matriz · Cerrar la matriz de refactorizaciones | Katherin | #71 a #101 | Mié 2 · 23:59 |
+| #106 | ISS-106 · Matriz · Hacer la matriz de trazabilidad | Katherin | #102 | Mié 2 · 23:59 |
+| **Versión final** | | | | |
+| #107 | ISS-107 · Entrega 3 · Integrar develop en main y publicar v2.0.0 | Luis | #102, #103, #104, #105, #106 | Jue 3 · 08:00 |
+| #108 | ISS-108 · Pruebas · Ejecutar las pruebas y reunir la evidencia de la Entrega 3 | Oswaldo | #107 | Jue 3 · 09:00 |
+| #109 | ISS-109 · Entrega 3 · Integrar el documento de la entrega | José Armando | #104, #106, #108 | Jue 3 · 10:00 |
+
+> "#71 a #101" significa las 9 refactorizaciones de la tabla: #71, #73, #76, #79, #87, #90, #94, #99 y #101.
+
+**Errores registrados en el milestone (fuera de las refactorizaciones):** #50 (B-10), #51 (B-11), #52 (B-12) y #57 (B-13). Se detectaron al caracterizar el sistema y **no se corrigen** en esta entrega: refactorizar no cambia el comportamiento, y las pruebas de caracterización los documentan tal como están.
+
+### 5.2 Carga por persona (Entrega 3)
+
+| Integrante | Separación | Refactorizaciones | Cierre |
+|---|---|---|---|
+| Luis | #34 coordina, #60 ventas | #87 | #70 planeación, #107 `v2.0.0` |
+| Oswaldo | #67 promociones | #99, #101 | #108 ejecución y evidencia |
+| Paola | #68 reportes | #90, #94 | #103 Javadoc, #104 diagrama |
+| José Armando | #69 producto e inventario | #76, #79 | #102 caja negra, #109 documento |
+| Katherin | #61 clientes | #71, #73 | #105 matriz final, #106 trazabilidad |
+
+### 5.3 Dependencias
+
+```mermaid
+flowchart LR
+    I70["#70 Planeación E3<br/>Luis"]:::empieza
+
+    subgraph SEP["Separación · #34"]
+        I60["#60 Ventas<br/>Luis"]:::hecho
+        I61["#61 Clientes<br/>Katherin"]:::hecho
+        I67["#67 Promociones<br/>Oswaldo"]:::hecho
+        I68["#68 Reportes<br/>Paola"]:::hecho
+        I69["#69 Producto e inventario<br/>José Armando"]:::hecho
+    end
+    I34["#34 Separar interfaz y lógica<br/>Luis coordina"]:::hecho
+
+    I71["#71 DAT-01<br/>Katherin"]:::hecho
+    I73["#73 DAT-05/06<br/>Katherin"]:::hecho
+    I76["#76 LLA-06<br/>José Armando"]:::hecho
+    I79["#79 LLA-11<br/>José Armando"]:::hecho
+
+    I87["#87 GEN-01<br/>Luis"]:::hecho
+    I90["#90 MOV-01/02/09<br/>Paola"]:::hecho
+    I94["#94 MOV-08/10<br/>Paola"]:::hecho
+    I99["#99 CON-03<br/>Oswaldo"]:::hecho
+    I101["#101 CON-07<br/>Oswaldo"]:::hecho
+
+    I102["#102 Caja negra<br/>José Armando"]:::hecho
+    I103["#103 Javadoc<br/>Paola"]:::hecho
+    I104["#104 Diagrama refactorizado<br/>Paola"]:::hecho
+    I105["#105 Matriz final<br/>Katherin"]:::hecho
+    I106["#106 Trazabilidad<br/>Katherin"]:::empieza
+
+    I107["#107 develop → main v2.0.0<br/>Luis"]:::final
+    I108["#108 Ejecución y evidencia<br/>Oswaldo"]:::final
+    I109["#109 Documento de la entrega<br/>José Armando"]:::final
+
+    SEP --> I34
+    I34 --> I71 & I73 & I76 & I79
+    I71 --> I76
+    I94 --> I99
+    REF(("9 refactorizaciones")):::nodo
+    I71 & I73 & I76 & I79 & I87 & I90 & I94 & I99 & I101 --> REF
+    REF --> I102 & I103 & I104 & I105
+    I102 --> I106
+    I102 & I103 & I104 & I105 & I106 --> I107
+    I107 --> I108
+    I104 & I106 & I108 --> I109
+
+    classDef hecho fill:#8250df,color:#fff,stroke:#6639ba
+    classDef empieza fill:#2da44e,color:#fff,stroke:#1a7f37
+    classDef final fill:#cf222e,color:#fff,stroke:#a40e26
+    classDef nodo fill:#eaeef2,color:#24292f,stroke:#8c959f
+```
+
+🟪 hecho · 🟩 se puede trabajar ya · 🟥 va al final (estado al jueves 3 de diciembre, 12:00)
+
+### 5.4 Por qué cada dependencia
+
+| Dependencia | Por qué |
+|---|---|
+| Pruebas de la Entrega 2 (#28 a #32) → #34 | La separación mueve código de todas las pantallas. Las 10 pruebas de caracterización comprueban que el sistema hace lo mismo después. |
+| #29 → #61 | La separación de clientes necesita primero las pruebas de clientes. |
+| #60, #61, #67, #68, #69 → #34 | #34 se cierra cuando los cinco módulos salieron de `JavaFXApp` y de las vistas de consola. Se repartió por módulo porque todos tocan `JavaFXApp` y `MainView`. |
+| #34 → #71, #73, #76, #79 | Organización de datos y llamadas a métodos cambian modelos, DAO y firmas que las pantallas usaban directo. Con la separación hecha, el cambio se hace en un solo lugar (el controlador) y no en `JavaFXApp`. |
+| #71 → #76 | #71 cambia `codigo` de `ProductoModel` a un objeto, y #76 reescribe la búsqueda de `BuscarProductoService`, que arma los productos con ese campo. Si van al revés, #76 se tiene que ajustar después. |
+| #94 → #99 | #94 cambia cómo `MainView.menuInventario()` busca el producto (por el DAO, sin `getBuscador()`), y #99 reordena con cláusulas de guarda ese mismo caso "3". Los dos tocan el mismo método. |
+| 9 refactorizaciones → #102 | La caja negra prueba el sistema **ya refactorizado** contra `v1.0-original`. |
+| 9 refactorizaciones → #103, #104, #105 | El Javadoc, el diagrama de clases y la matriz cerrada describen el código final. Si se hacen antes, quedan desactualizados. |
+| #102 → #106 | La matriz de trazabilidad liga cada requisito con sus pruebas (incluidas las de caja negra) y sus refactorizaciones. |
+| #102 a #106 → #107 | `main` solo recibe `develop` cuando el código, las pruebas y la documentación están fusionados y en verde. |
+| #107 → #108 | La evidencia se toma de un clon limpio de `main` en `v2.0.0`, que es lo que se entrega. |
+| #104, #106 y #108 → #109 | El documento de la entrega lleva el diagrama, la matriz de trazabilidad y el reporte de las pruebas. |
+
+**Movimiento de funciones, condicionales y generalización** (#87, #90, #94, #101) no tienen una dependencia en GitHub con #34 porque trabajan en clases que la separación no movió (`metodoPago`, modelos, DAO y los menús de consola ya separados), pero en el orden del plan van después de la separación y se trabajaron en paralelo con datos y llamadas.
+
+### 5.5 Riesgos
+
+- **`ProductoModel` lo tocan #71 (Katherin) y #90 (Paola).** Cada quien cambia solo sus métodos y trae `develop` antes de abrir el PR.
+- **`MainView.menuInventario()` lo tocan #94 y #99.** Por eso #99 espera a #94.
+- **#94 usa los métodos públicos de `BuscarProductoService`** que #76 refactoriza. Por eso #76 conserva sus nombres y firmas.
+- **Todo el cierre cae el miércoles 2 en la noche.** Si una refactorización se atrasa, se atrasan #102 a #106 y la integración del jueves en la mañana.
+
+### 5.6 Calendario
+
+| Cuándo | Qué | Quién |
+|---|---|---|
+| **Sáb 28 · 14:00** | #70 planeación de la Entrega 3 | Luis |
+| **Dom 29 · 12:00** | #60, #61, #67, #68 y #69: cada módulo separado y probado a mano en JavaFX y consola | Cada quien su módulo |
+| **Lun 30** | Ajuste al plan: cada integrante elige 2 *code smells*; se crean #71 a #101 | Todos |
+| **Mar 1** | #34 se cierra con sus 5 sub-issues. Empiezan datos y llamadas (#71, #73, #76, #79) | Luis integra |
+| **Mar 1 – Mié 2 · 12:00** | Las 9 refactorizaciones fusionadas en `develop` | Todos |
+| **Mié 2 · 18:00** | #102 pruebas de caja negra de las dos interfaces | José Armando |
+| **Mié 2 · 23:59** | #103 Javadoc, #104 diagrama refactorizado, #105 matriz cerrada y #106 matriz de trazabilidad | Paola y Katherin |
+| **Jue 3 · 08:00** | #107 `develop` → `main` y etiqueta `v2.0.0` | Luis |
+| **Jue 3 · 09:00** | #108 pruebas ejecutadas y evidencia en `Docs/pruebas/entrega-3/` | Oswaldo |
+| **Jue 3 · 10:00** | #109 documento de la entrega | José Armando |
