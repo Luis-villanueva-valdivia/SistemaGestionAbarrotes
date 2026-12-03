@@ -42,7 +42,7 @@ public class MovimientoController {
     }
 
     /**
-     * Busca un producto por su ID dentro de la lista completa.
+     * Busca un producto por su ID; se lo pide al DAO con {@link IProductoDAO#buscarPorId(int)}.
      *
      * @param id ID del producto
      * @return el producto, o {@code null} si no existe

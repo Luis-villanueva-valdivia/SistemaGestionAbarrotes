@@ -23,6 +23,12 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+/**
+ * Aplicación de escritorio en JavaFX.
+ *
+ * <p>Arma la ventana principal con las pestañas de clientes, inventario, ventas,
+ * promociones y reportes, y le pasa a cada pestaña su controlador.</p>
+ */
 public class JavaFXApp extends Application {
 
     private final ProductoDAO productoDAO = new ProductoDAO();
@@ -37,6 +43,11 @@ public class JavaFXApp extends Application {
             new VentaController(new VentaDAO(), new ProductoDAO(), new ClienteController(new ClienteDAO()), new MovimientoDAO());
     private final MovimientoController movimientoController = new MovimientoController(productoDAO, new MovimientoDAO());
 
+    /**
+     * Arma la ventana principal con sus pestañas y la muestra.
+     *
+     * @param primaryStage ventana principal que entrega JavaFX
+     */
     @Override
     public void start(Stage primaryStage) {
         TabPane tabPane = new TabPane();

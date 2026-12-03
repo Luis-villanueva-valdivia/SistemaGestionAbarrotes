@@ -14,6 +14,10 @@ import java.util.List;
 import com.tienda.producto.ProductoModel;
 import com.tienda.util.ConexionDB;
 
+/**
+ * Acceso a la base de datos de las ventas (tablas {@code venta} y {@code venta_item}):
+ * registra la venta con sus productos y lista el historial.
+ */
 public class VentaDAO implements IVentaDAO {
 
     private final Connection conn;
@@ -66,6 +70,15 @@ public class VentaDAO implements IVentaDAO {
     }
 
     // [MOV-02] Move Method: el total se pide a VentaModel.calcularTotal()
+    /**
+     * Guarda la venta y cada uno de sus productos. Antes de guardar, recalcula el
+     * total con {@link VentaModel#calcularTotal()}; si la venta no trae fecha, usa
+     * la actual.
+     *
+     * <p>Si no hay conexión, solo imprime un aviso y la venta no se registra.</p>
+     *
+     * @param v venta a registrar; no debe ser {@code null}
+     */
     @Override
     public void registrarVenta(VentaModel v) {
         if (conn == null) {
@@ -123,7 +136,12 @@ public class VentaDAO implements IVentaDAO {
         }
     }
 
-    // Método de apoyo para la vista que lista las ventas desde la BD
+    /**
+     * Lista todas las ventas guardadas, de la más reciente a la más antigua, con su
+     * fecha, total y nombre del cliente; sin el detalle de productos.
+     *
+     * @return las ventas; lista vacía si no hay conexión o falla la consulta
+     */
     @Override
     public List<VentaModel> listarTodos() {
         List<VentaModel> lista = new ArrayList<>();

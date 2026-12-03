@@ -4,6 +4,11 @@ import java.util.Date;
 
 import com.tienda.producto.ProductoModel;
 
+/**
+ * Venta: fecha, cliente, productos, total, descuento y datos del pago.
+ *
+ * <p>Calcula su total a partir de sus productos con {@link #calcularTotal()}.</p>
+ */
 public class VentaModel {
     private int id;
     private Date fecha;

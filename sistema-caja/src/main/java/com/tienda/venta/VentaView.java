@@ -10,6 +10,12 @@ import com.tienda.metodoPago.PagoEfectivo;
 import com.tienda.metodoPago.PagoTarjeta;
 import com.tienda.producto.ProductoModel;
 
+/**
+ * Vista de consola del módulo de ventas: pide los datos de una venta y muestra
+ * el ticket y el historial.
+ *
+ * <p>Las reglas las resuelve {@link VentaController}.</p>
+ */
 public class VentaView {
 
     // [MOV-01] Move Method: el subtotal de cada renglón se pide a ProductoModel

@@ -68,11 +68,22 @@ public class FechaMovimiento {
         }
     }
 
+    /**
+     * Devuelve la fecha en texto, tal como se guardó.
+     *
+     * @return la fecha en texto
+     */
     @Override
     public String toString() {
         return valorOriginal;
     }
 
+    /**
+     * Compara dos objetos por su texto: son iguales si guardan el mismo valor.
+     *
+     * @param o objeto a comparar
+     * @return {@code true} si {@code o} es del mismo tipo y tiene el mismo texto
+     */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -81,6 +92,11 @@ public class FechaMovimiento {
         return Objects.equals(valorOriginal, that.valorOriginal);
     }
 
+    /**
+     * Calcula el código hash a partir del texto, igual que {@link #equals(Object)}.
+     *
+     * @return el código hash
+     */
     @Override
     public int hashCode() {
         return Objects.hash(valorOriginal);
