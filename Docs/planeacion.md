@@ -143,7 +143,14 @@ flowchart LR
 **Qué pide la Entrega 3:** el sistema refactorizado, con las pruebas de caja negra, la matriz de trazabilidad, el Javadoc, la matriz de refactorizaciones cerrada, el diagrama de clases del sistema refactorizado y la versión final `v2.0.0`.
 
 > [!NOTE]
-> **Ajuste al plan (30 de noviembre).** De los *code smells* detectados en la Entrega 2, cada integrante aplica **2 refactorizaciones** de su unidad: **10 en total**, contando la separación (#34) ya terminada más los 9 issues de #71 a #101. Las demás filas de la matriz quedan como *Descartado · Fuera de alcance: 2 refactorizaciones por integrante*.
+> **Ajuste al plan (30 de noviembre).** De los *code smells* detectados en la Entrega 2, cada integrante aplica **2 refactorizaciones de su unidad**: **10 en total**. Las demás filas de la matriz quedan como *Descartado · Fuera de alcance: 2 refactorizaciones por integrante*.
+>
+> **Cómo se cuenta.** Una refactorización es **un issue de refactorización**, que junta hallazgos relacionados de la matriz de una misma unidad (normalmente de la misma clase, convenciones §12.1). Se le cuenta al dueño de la unidad, no a quien escribe cada parte del código:
+>
+> - **La separación (#34) cuenta como 1 refactorización** (GRA-01 y GRA-02, *Separar dominio de la presentación*) y es de **Luis**, dueño de grandes refactorizaciones. Sus 5 sub-issues (#60, #61, #67, #68 y #69) **no son refactorizaciones aparte**: son la misma técnica repartida por módulo, porque todos tocan `JavaFXApp` y `MainView` y hacerla una sola persona era el mayor riesgo de choque.
+> - **Las otras 9** son los issues de #71 a #101: 1 de Luis (#87) y 2 de cada uno de los demás.
+>
+> Por eso la tabla tiene **14 issues de código** (5 sub-issues de la separación + 9 refactorizaciones), pero **10 refactorizaciones**: 2 por integrante.
 
 **Orden del plan de trabajo (propuesta):**
 
@@ -192,13 +199,15 @@ flowchart LR
 
 ### 5.2 Carga por persona (Entrega 3)
 
-| Integrante | Separación | Refactorizaciones | Cierre |
+| Integrante | Sus 2 refactorizaciones (las que cuentan) | Su módulo en la separación (parte de #34, no suma) | Cierre |
 |---|---|---|---|
-| Luis | #34 coordina, #60 ventas | #87 | #70 planeación, #107 `v2.0.0` |
-| Oswaldo | #67 promociones | #99, #101 | #108 ejecución y evidencia |
-| Paola | #68 reportes | #90, #94 | #103 Javadoc, #104 diagrama |
-| José Armando | #69 producto e inventario | #76, #79 | #102 caja negra, #109 documento |
-| Katherin | #61 clientes | #71, #73 | #105 matriz final, #106 trazabilidad |
+| Luis | #34 separación (GRA-01, GRA-02) · #87 (GEN-01) | #60 ventas, y coordina e integra #34 | #70 planeación, #107 `v2.0.0` |
+| Oswaldo | #99 (CON-03) · #101 (CON-07) | #67 promociones | #108 ejecución y evidencia |
+| Paola | #90 (MOV-01, MOV-02, MOV-09) · #94 (MOV-08, MOV-10) | #68 reportes | #103 Javadoc, #104 diagrama |
+| José Armando | #76 (LLA-06) · #79 (LLA-11) | #69 producto e inventario | #102 caja negra, #109 documento |
+| Katherin | #71 (DAT-01) · #73 (DAT-05, DAT-06) | #61 clientes | #105 matriz final, #106 trazabilidad |
+
+> Algunos issues resuelven varias filas de la matriz (por ejemplo, #90 resuelve MOV-01, MOV-02 y MOV-09). Cuentan como una sola refactorización porque son hallazgos relacionados de la misma unidad que se resuelven juntos, aunque a veces se resuelvan con más de una técnica: #94 usa *Mover método* (MOV-08) y *Ocultar delegado* (MOV-10), y #73 usa *Reemplazar código de tipo con clase* (DAT-05) y *Reemplazar valor de dato con objeto* (DAT-06).
 
 ### 5.3 Dependencias
 
