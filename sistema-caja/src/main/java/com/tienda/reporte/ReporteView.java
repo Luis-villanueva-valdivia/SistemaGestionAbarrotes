@@ -3,11 +3,21 @@ package com.tienda.reporte;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Vista de consola del módulo de reportes: muestra el menú y los reportes que
+ * entrega {@link ReporteController}.
+ */
 public class ReporteView {
 
+    // [CON-07] Remove Control Flag
+    /**
+     * Muestra el menú de reportes hasta que el usuario elige volver.
+     *
+     * @param scanner lector utilizado para recibir las opciones del usuario
+     * @param controller controlador que obtiene los datos de los reportes
+     */
     public void mostrarMenu(Scanner scanner, ReporteController controller) {
-        boolean running = true;
-        while (running) {
+        while (true) {
             System.out.println("\n--- Reportes ---");
             System.out.println("1) Ventas (diario/semanal/mensual/anual)");
             System.out.println("2) Inventario");
@@ -56,7 +66,9 @@ public class ReporteView {
                         System.out.println(r.getIdReporte() + " | " + r.getCategoria() + " | " + r.getCantidadVentas() + " | " + r.getTotalVentas());
                     }
                 }
-                case "0" -> running = false;
+                case "0" -> {
+                    return;
+                }
                 default -> System.out.println("Opción inválida");
             }
         }

@@ -5,16 +5,26 @@ import java.util.Date;
 import java.util.List;
 import java.util.Scanner;
 
-import com.tienda.cliente.ClienteDAO;
 import com.tienda.cliente.ClienteModel;
 import com.tienda.metodoPago.PagoEfectivo;
 import com.tienda.metodoPago.PagoTarjeta;
-import com.tienda.producto.ProductoDAO;
 import com.tienda.producto.ProductoModel;
 
+/**
+ * Vista de consola del módulo de ventas: pide los datos de una venta y muestra
+ * el ticket y el historial.
+ *
+ * <p>Las reglas las resuelve {@link VentaController}.</p>
+ */
 public class VentaView {
 
-    // Muestra un ticket/venta completa
+    // [MOV-01] Move Method: el subtotal de cada renglón se pide a ProductoModel
+    /**
+     * Muestra en consola una venta completa como ticket: ID, fecha, cliente,
+     * cada producto con su cantidad, precio y subtotal, y el total guardado.
+     *
+     * @param v venta a mostrar; si es {@code null} se imprime "Venta no encontrada."
+     */
     public void mostrarVenta(VentaModel v) {
         if (v == null) {
             System.out.println("Venta no encontrada.");
@@ -27,16 +37,26 @@ public class VentaView {
         System.out.println("Productos:");
         for (ProductoModel p : v.getProductos()) {
             System.out.printf(" - %s x%d  @ $%.2f  = $%.2f%n",
-                    p.getNombre(), p.getCantidad(), p.getPrecio(), p.getPrecio() * p.getCantidad());
+                    p.getNombre(), p.getCantidad(), p.getPrecio(), p.calcularSubtotal());
         }
         System.out.printf("Total: $%.2f%n", v.getTotal());
         System.out.println("==================");
     }
 
-    // Recopila datos básicos para una venta: cliente + lista de productos (id + cantidad)
-    public VentaModel pedirDatosVenta(Scanner scanner) {
+    // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): la vista ya no crea ProductoDAO ni ClienteDAO; busca y suma con VentaController
+    // [MOV-09] Move Method: la copia del producto para la venta se pide a ProductoModel.copiarConCantidad()
+    /**
+     * Pide en consola los datos de una venta: el teléfono del cliente, los
+     * productos con su cantidad y el método de pago.
+     *
+     * @param scanner         entrada de la consola
+     * @param ventaController controlador que busca el cliente y los productos y
+     *                        calcula el total; creado con el constructor completo
+     * @return la venta lista para registrarse, o {@code null} si se cancela o no
+     *         tiene productos
+     */
+    public VentaModel pedirDatosVenta(Scanner scanner, VentaController ventaController) {
         VentaModel v = new VentaModel();
-        ProductoDAO productoDAO = new ProductoDAO();
         List<ProductoModel> seleccion = new ArrayList<>();
 
         // Pedir teléfono para verificar cliente registrado, o vacío para venta sin cliente
@@ -45,8 +65,7 @@ public class VentaView {
         if (telefono.isEmpty()) {
             v.setCliente(""); // venta sin cliente registrado
         } else {
-            ClienteDAO cdao = new ClienteDAO();
-            ClienteModel c = cdao.buscarPorTelefono(telefono);
+            ClienteModel c = ventaController.buscarClientePorTelefono(telefono);
             if (c != null) {
                 v.setCliente(c.getNombre());
                 System.out.println("Cliente verificado: " + c.getNombre());
@@ -67,8 +86,7 @@ public class VentaView {
             try { id = Integer.parseInt(s); } catch (NumberFormatException e) {
                 System.out.println("ID inválido."); continue;
             }
-            ProductoModel encontrado = productoDAO.listarTodos().stream()
-                    .filter(p -> p.getId() == id).findFirst().orElse(null);
+            ProductoModel encontrado = ventaController.buscarProducto(id);
             if (encontrado == null) {
                 System.out.println("Producto no encontrado para ID=" + id);
                 continue;
@@ -78,17 +96,13 @@ public class VentaView {
             try { qty = Integer.parseInt(scanner.nextLine().trim()); } catch (NumberFormatException e) {
                 System.out.println("Cantidad inválida."); continue;
             }
-            ProductoModel copia = new ProductoModel();
-            copia.setId(encontrado.getId());
-            copia.setNombre(encontrado.getNombre());
-            copia.setPrecio(encontrado.getPrecio());
-            copia.setCantidad(qty);
+            ProductoModel copia = encontrado.copiarConCantidad(qty);
             seleccion.add(copia);
         }
 
         v.setProductos(seleccion.toArray(new ProductoModel[0]));
         v.setFecha(new Date());
-        double total = seleccion.stream().mapToDouble(p -> p.getPrecio() * p.getCantidad()).sum();
+        double total = ventaController.calcularSubtotal(seleccion);
         v.setTotal(total);
 
         if (seleccion.isEmpty()) {

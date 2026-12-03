@@ -3,8 +3,16 @@ package com.tienda.inventario;
 import java.util.List;
 import java.util.Scanner;
 
+import com.tienda.producto.CodigoProducto;
+import com.tienda.producto.Vencimiento;
 import com.tienda.producto.ProductoModel;
 
+/**
+ * Vista de consola del módulo de inventario: muestra productos, alertas de
+ * stock y movimientos, y pide los datos al usuario.
+ *
+ * <p>No usa ningún DAO: las operaciones las hace {@link MovimientoController}.</p>
+ */
 public class InventarioView {
 
     // ===================== PRODUCTOS =====================
@@ -30,17 +38,23 @@ public class InventarioView {
         System.out.println("==============================================");
     }
 
-    // Recopila datos para agregar/editar un producto
+    /**
+     * Pide en consola los datos de un producto para agregarlo o editarlo.
+     *
+     * @param scanner entrada de la consola
+     * @return el producto con los datos capturados, o {@code null} si el precio o la
+     *         cantidad no son números
+     */
     public ProductoModel pedirDatosProducto(Scanner scanner) {
         ProductoModel p = new ProductoModel();
         try {
             System.out.print("Nombre      : "); p.setNombre(scanner.nextLine().trim());
-            System.out.print("Código      : "); p.setCodigo(scanner.nextLine().trim());
+            System.out.print("Código      : "); p.setCodigo(new CodigoProducto(scanner.nextLine().trim()));
             System.out.print("Precio      : "); p.setPrecio(Double.parseDouble(scanner.nextLine().trim()));
             System.out.print("Cantidad    : "); p.setCantidad(Integer.parseInt(scanner.nextLine().trim()));
             System.out.print("Vencimiento (YYYY-MM-DD o vacío): ");
             String venc = scanner.nextLine().trim();
-            p.setVencimiento(venc.isEmpty() ? null : venc);
+            p.setVencimiento(venc.isEmpty() ? null : new Vencimiento(venc));
             System.out.print("Descripción : "); p.setDescripcion(scanner.nextLine().trim());
             System.out.print("Categoría   : "); p.setCategoria(scanner.nextLine().trim());
             System.out.print("Proveedor   : "); p.setProveedor(scanner.nextLine().trim());

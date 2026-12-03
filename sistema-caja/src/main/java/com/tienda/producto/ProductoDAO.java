@@ -10,6 +10,10 @@ import java.util.List;
 
 import com.tienda.util.ConexionDB;
 
+/**
+ * Acceso a la base de datos de los productos (tabla {@code producto}): alta,
+ * cambio, baja y listado.
+ */
 public class ProductoDAO implements IProductoDAO {
 
     private final Connection conn;
@@ -18,6 +22,13 @@ public class ProductoDAO implements IProductoDAO {
         conn = ConexionDB.getInstancia().getConexion();
     }
 
+    /**
+     * Guarda un producto nuevo y le asigna el ID que generó la base de datos.
+     *
+     * <p>Si no hay conexión, solo imprime un aviso.</p>
+     *
+     * @param p producto a guardar; al terminar queda con su ID
+     */
     @Override
     public void agregar(ProductoModel p) {
         if (conn == null) {
@@ -29,11 +40,11 @@ public class ProductoDAO implements IProductoDAO {
             ps.setString(1, p.getNombre());
             ps.setDouble(2, p.getPrecio());
             ps.setInt(3, p.getCantidad());
-            ps.setString(4, p.getVencimiento());
+            ps.setString(4, p.getVencimiento() !=null ? p.getVencimiento().getFecha() : null);
             ps.setString(5, p.getDescripcion());
             ps.setString(6, p.getCategoria());
             ps.setString(7, p.getProveedor());
-            ps.setString(8, p.getCodigo());
+            ps.setString(8, p.getCodigo() != null ? p.getCodigo().getValor() : null);
             ps.executeUpdate();
             try (ResultSet keys = ps.getGeneratedKeys()) {
                 if (keys.next()) {
@@ -45,6 +56,13 @@ public class ProductoDAO implements IProductoDAO {
         }
     }
 
+    /**
+     * Actualiza en la base de datos los datos del producto con el ID de {@code p}.
+     *
+     * <p>Si no hay conexión, solo imprime un aviso.</p>
+     *
+     * @param p producto con su ID y los datos nuevos
+     */
     @Override
     public void actualizar(ProductoModel p) {
         if (conn == null) {
@@ -56,11 +74,11 @@ public class ProductoDAO implements IProductoDAO {
             ps.setString(1, p.getNombre());
             ps.setDouble(2, p.getPrecio());
             ps.setInt(3, p.getCantidad());
-            ps.setString(4, p.getVencimiento());
+            ps.setString(4, p.getVencimiento() != null ? p.getVencimiento().getFecha() : null);
             ps.setString(5, p.getDescripcion());
             ps.setString(6, p.getCategoria());
             ps.setString(7, p.getProveedor());
-            ps.setString(8, p.getCodigo());
+            ps.setString(8, p.getCodigo() != null ? p.getCodigo().getValor() : null);
             ps.setInt(9, p.getId());
             ps.executeUpdate();
         } catch (SQLException e) {
@@ -113,11 +131,13 @@ public class ProductoDAO implements IProductoDAO {
         p.setNombre(rs.getString("nombre"));
         p.setPrecio(rs.getDouble("precio"));
         p.setCantidad(rs.getInt("cantidad"));
-        p.setVencimiento(rs.getString("vencimiento"));
+        String venc = rs.getString("vencimiento");
+        p.setVencimiento(venc != null ? new Vencimiento(venc) : null);
         p.setDescripcion(rs.getString("descripcion"));
         p.setCategoria(rs.getString("categoria"));
         p.setProveedor(rs.getString("proveedor"));
-        p.setCodigo(rs.getString("codigo"));
+        String cod = rs.getString("codigo");
+        p.setCodigo(cod != null ? new CodigoProducto(cod) : null);
         return p;
     }
 }

@@ -9,6 +9,11 @@ import java.util.List;
 
 import com.tienda.util.ConexionDB;
 
+/**
+ * Acceso a la base de datos de los movimientos de inventario (tabla {@code movimiento}).
+ *
+ * <p>Al registrar un movimiento también ajusta el stock del producto.</p>
+ */
 public class MovimientoDAO implements IMovimientoDAO {
 
     private final Connection conn;
@@ -17,6 +22,15 @@ public class MovimientoDAO implements IMovimientoDAO {
         conn = ConexionDB.getInstancia().getConexion();
     }
 
+    /**
+     * Guarda el movimiento y ajusta el stock del producto: una salida lo resta, una
+     * entrada lo suma y un ajuste suma la cantidad tal cual. El stock nunca queda
+     * debajo de 0.
+     *
+     * <p>Si no hay conexión a la base de datos, solo imprime un aviso.</p>
+     *
+     * @param m movimiento a registrar; no debe ser {@code null}
+     */
     @Override
     public void registrar(MovimientoInventarioModel m) {
         if (conn == null) {
@@ -24,17 +38,20 @@ public class MovimientoDAO implements IMovimientoDAO {
             return;
         }
         String sql = "INSERT INTO movimiento (fecha, tipo, cantidad, producto_id) VALUES (?,?,?,?)";
+
+        // [DAT-05] Replace Type Code with Class: persiste y evalúa el tipo usando TipoMovimiento
+        // [DAT-06] Replace Data Value with Object: persiste la fecha desde FechaMovimiento
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, m.getFecha());
-            ps.setString(2, m.getTipo());
+            ps.setString(1, m.getFecha() != null ? m.getFecha().getValor() : null);
+            ps.setString(2, m.getTipo() != null ? m.getTipo().name() : null);
             ps.setInt(3, m.getCantidad());
             ps.setInt(4, m.getProductoId());
             ps.executeUpdate();
             // Ajustar stock del producto según el tipo de movimiento
             int delta;
-            if ("SALIDA".equalsIgnoreCase(m.getTipo())) {
+            if (TipoMovimiento.SALIDA == m.getTipo()) {
                 delta = -Math.abs(m.getCantidad());
-            } else if ("ENTRADA".equalsIgnoreCase(m.getTipo())) {
+            } else if (TipoMovimiento.ENTRADA == m.getTipo()) {
                 delta = Math.abs(m.getCantidad());
             } else {
                 // AJUSTE u otros: usar la cantidad tal cual (permite negativo)
