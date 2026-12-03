@@ -107,7 +107,7 @@ public class MainView {
     }
 
     // [GRA-02] Separar dominio de la presentación (Separate Domain from Presentation): el menú usa MovimientoController en lugar de ProductoDAO y MovimientoDAO
-    // [CON-03] Replace Nested Conditional with Guard Clauses (caso "3" de menuInventario)
+    // [CON-03] Sustituir condicionales anidados por cláusulas de guarda (Replace Nested Conditional with Guard Clauses): se sale temprano ante condiciones de salida.
     private void menuInventario() {
         System.out.println("\n--- Inventario ---");
         System.out.println("1) Listar productos");
