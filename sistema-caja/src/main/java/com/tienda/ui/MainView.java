@@ -40,10 +40,7 @@ public class MainView {
     private final ReporteController reporteController = new ReporteController();
     private final ReporteView reporteView = new ReporteView();
 
-    // [CON-07] Remove Control Flag
-    /**
-     * Muestra el menú principal y procesa opciones hasta que el usuario elige salir.
-     */
+    // [CON-07] Eliminar la variable de control (Remove Control Flag): se sale del menú con return.
     public void mostrarMenu() {
         while (true) {
             System.out.println("\n=== SISTEMA DE CAJA - MENU PRINCIPAL ===");
