@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"com.tienda"},{"l":"com.tienda.cliente"},{"l":"com.tienda.inventario"},{"l":"com.tienda.metodoPago"},{"l":"com.tienda.producto"},{"l":"com.tienda.promocion"},{"l":"com.tienda.reporte"},{"l":"com.tienda.ui"},{"l":"com.tienda.util"},{"l":"com.tienda.venta"}];updateSearchResults();
